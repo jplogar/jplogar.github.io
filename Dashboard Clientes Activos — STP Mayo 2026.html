@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///C:/Users/juan.lopez/Downloads/index_3.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard Clientes Activos — STP Mayo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Dashboard Clientes Activos — STP Mayo 2026_files/css2" rel="stylesheet">
+<script src="./Dashboard Clientes Activos — STP Mayo 2026_files/chart.umd.js.descarga"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D4689;--celeste:#30BEF0;--white:#fff;
+  --dark1:#0B0A3F;--light-blue:#87DDFF;--gold:#EBB929;
+  --gray:#E8E8E8;--textdark:#1A1A2E;--bg:#F0F4F8;
+}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--textdark);font-size:14px}
+
+/* HEADER */
+header{background:var(--navy);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(13,70,137,.35)}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-ball{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0D4689,#30BEF0);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-ball span{color:#fff;font-weight:900;font-size:12px;letter-spacing:.5px}
+.logo-copy h1{color:#fff;font-size:16px;font-weight:700;line-height:1.2}
+.logo-copy p{color:var(--celeste);font-size:11px;font-style:italic;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:12px}
+.period-tag{background:rgba(48,190,240,.12);border:1px solid rgba(48,190,240,.35);color:var(--celeste);padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700}
+.export-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 14px;border-radius:6px;font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s}
+.export-btn:hover{background:rgba(255,255,255,.1)}
+
+/* NAV TABS */
+nav{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);display:flex;padding:0 32px;overflow-x:auto}
+nav button{background:transparent;border:none;color:rgba(255,255,255,.55);padding:11px 18px;font-family:'Roboto',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s}
+nav button.active,nav button:hover{color:#fff;border-bottom-color:var(--celeste)}
+
+/* MAIN */
+main{max-width:1260px;margin:0 auto;padding:24px 24px 64px}
+
+/* SECTION */
+.section{display:none}
+.section.active{display:block}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:#fff;border-radius:10px;padding:18px 20px;border-top:4px solid var(--celeste);box-shadow:0 1px 6px rgba(13,70,137,.08)}
+.kpi.gold{border-top-color:var(--gold)}
+.kpi.green{border-top-color:#22c55e}
+.kpi.red{border-top-color:#ef4444}
+.kpi.purple{border-top-color:#8b5cf6}
+.kpi-lbl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.kpi-val{font-size:26px;font-weight:900;color:var(--navy);line-height:1}
+.kpi-sub{font-size:11px;color:#999;margin-top:5px}
+.kpi-delta{font-size:11px;margin-top:4px;font-weight:700}
+.kpi-delta.up{color:#22c55e}.kpi-delta.down{color:#ef4444}
+
+/* CARDS */
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 6px rgba(13,70,137,.08);margin-bottom:20px}
+.card-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';display:block;width:3px;height:16px;background:var(--celeste);border-radius:2px;flex-shrink:0}
+
+/* GRID HELPERS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* CHART WRAPPER */
+.ch{position:relative;width:100%}
+.ch200{height:200px}.ch260{height:260px}.ch300{height:300px}.ch340{height:340px}.ch380{height:380px}
+
+/* CUSTOM LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#555}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;cursor:pointer}
+thead th:hover{background:#0a356e}
+tbody tr:hover td{background:#F7FAFD}
+tbody td{padding:9px 12px;border-bottom:1px solid #F0F4F8;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+.td-num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.tag-dir{background:#dbeafe;color:#1e40af}
+.tag-ind{background:#fef3c7;color:#92400e}
+.tag-pareto-30{background:#0D4689;color:#fff}
+.tag-pareto-50{background:#30BEF0;color:#fff}
+.tag-pareto-80{background:#87DDFF;color:#1A1A2E}
+.tag-pareto-rest{background:#F0F4F8;color:#888}
+.bar-cell{display:flex;align-items:center;gap:6px}
+.bar-mini{height:6px;background:var(--celeste);border-radius:3px;min-width:2px}
+.semaforo-up{color:#22c55e;font-weight:700}
+.semaforo-flat{color:#888}
+.semaforo-d1{color:#f59e0b}
+.semaforo-d2{color:#f97316}
+.semaforo-d3{color:#ef4444}
+.semaforo-d4{color:#7c3aed}
+
+/* SEARCH + FILTER BAR */
+.filter-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{padding:8px 12px;border:1.5px solid var(--gray);border-radius:6px;font-family:'Roboto',sans-serif;font-size:12px;outline:none;transition:border .15s}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--celeste)}
+.filter-bar input{flex:1;min-width:180px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.pager-btn{padding:5px 12px;border:1.5px solid var(--gray);background:#fff;border-radius:6px;font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;cursor:pointer}
+.pager-btn:hover:not(:disabled){border-color:var(--navy);color:var(--navy)}
+.pager-btn:disabled{opacity:.35;cursor:default}
+.pager-info{font-size:11px;color:#888}
+
+/* SEMAFORO SUMMARY CARDS */
+.sem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.sem-card{background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:4px solid #ccc}
+.sem-card.up{border-left-color:#22c55e}
+.sem-card.flat{border-left-color:#888}
+.sem-card.d1{border-left-color:#f59e0b}
+.sem-card.d2{border-left-color:#f97316}
+.sem-card.d3{border-left-color:#ef4444}
+.sem-card.d4{border-left-color:#7c3aed}
+.sem-card .sc-n{font-size:22px;font-weight:900;color:var(--navy)}
+.sem-card .sc-l{font-size:10px;color:#666;margin-top:3px;line-height:1.3}
+
+/* PROC RANK TABLE */
+.rank-table{width:100%}
+.rank-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4F8}
+.rank-row:last-child{border-bottom:none}
+.rank-n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rank-label{flex:1;font-size:12px;font-weight:700;color:var(--textdark)}
+.rank-sub{font-size:10px;color:#888}
+.rank-bar-wrap{width:120px;height:6px;background:#F0F4F8;border-radius:3px;overflow:hidden;flex-shrink:0}
+.rank-bar{height:100%;background:var(--celeste);border-radius:3px}
+.rank-val{font-size:12px;font-weight:700;color:var(--navy);min-width:50px;text-align:right}
+
+/* FOOTER */
+footer{background:var(--navy);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+footer span{color:rgba(255,255,255,.5);font-size:11px}
+footer em{color:var(--celeste);font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-ball"><span>STP</span></div>
+    <div class="logo-copy">
+      <h1>Dashboard Clientes Activos</h1>
+      <p>Tu solución en transferencias electrónicas</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="period-tag">Mayo 2026 · 1,835 clientes</span>
+    <button class="export-btn" onclick="window.print()">Imprimir</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab(&#39;resumen&#39;,this)">Resumen General</button>
+  <button onclick="showTab(&#39;procedencia&#39;,this)">Por Procedencia</button>
+  <button onclick="showTab(&#39;sector&#39;,this)">Por Sector</button>
+  <button onclick="showTab(&#39;participante&#39;,this)">Tipo Participante</button>
+  <button onclick="showTab(&#39;semaforo&#39;,this)">Semáforo</button>
+  <button onclick="showTab(&#39;clientes&#39;,this)">Detalle Clientes</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════ RESUMEN ══════════════════ -->
+<div class="section active" id="sec-resumen">
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-lbl">Clientes activos</div>
+      <div class="kpi-val">1,835</div>
+      <div class="kpi-sub">empresas únicas</div>
+    </div>
+    <div class="kpi gold">
+      <div class="kpi-lbl">Total transacciones</div>
+      <div class="kpi-val">213,016</div>
+      <div class="kpi-sub">Mayo 2026</div>
+      <div class="kpi-delta up">▲ +2.3% vs Abril</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Tx Enviadas</div>
+      <div class="kpi-val">161,670</div>
+      <div class="kpi-sub">dispersiones</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-lbl">Tx Recibidas</div>
+      <div class="kpi-val">176,737</div>
+      <div class="kpi-sub">cobros</div>
+    </div>
+    <div class="kpi purple">
+      <div class="kpi-lbl">Crecieron vs Abril</div>
+      <div class="kpi-val">735</div>
+      <div class="kpi-sub">40.1% del portafolio</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-lbl">Decrecieron vs Abril</div>
+      <div class="kpi-val">813</div>
+      <div class="kpi-sub">44.3% del portafolio</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Transaccionalidad mensual — evolución</div>
+      <div class="ch ch260">
+        <canvas id="ch-evolucion" role="img" aria-label="Evolución transacciones Abril 2025 a Mayo 2026" width="834" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 556px;">Tx May25 176,595 → Abr26 208,148 → May26 213,016</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Distribución Enviadas vs Recibidas por tipo</div>
+      <div class="ch ch260">
+        <canvas id="ch-enviorec" role="img" aria-label="Enviadas vs Recibidas por tipo de participante" width="834" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 556px;">Directo: 143k enviadas, 164k recibidas. Indirecto: 18k enviadas, 12k recibidas</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Concentración Pareto — Participación en transacciones</div>
+      <div class="ch ch260">
+        <canvas id="ch-pareto" role="img" aria-label="Grupos Pareto por número de clientes y concentración de tx" width="834" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 556px;">4 clientes = Grupo 30%, 5 = Grupo 50%, 24 = Grupo 80%, 1802 = Resto</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Participante Directo vs Indirecto</div>
+      <div class="ch ch260">
+        <canvas id="ch-tipo" role="img" aria-label="Distribución por tipo de participante" width="834" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 556px;">Directo: 1723 clientes 200k tx. Indirecto: 112 clientes 12k tx</canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PROCEDENCIA ══════════════════ -->
+<div class="section" id="sec-procedencia">
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Venta Propia</div><div class="kpi-val">923</div><div class="kpi-sub">clientes · 53.1%</div></div>
+    <div class="kpi gold"><div class="kpi-lbl">Lead</div><div class="kpi-val">388</div><div class="kpi-sub">clientes · 21.1%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Post Venta</div><div class="kpi-val">179</div><div class="kpi-sub">clientes · 9.8%</div></div>
+    <div class="kpi green"><div class="kpi-lbl">Orgánico</div><div class="kpi-val">126</div><div class="kpi-sub">clientes · 6.9%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Recomendación</div><div class="kpi-val">65</div><div class="kpi-sub">clientes · 3.5%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Otros canales</div><div class="kpi-val">154</div><div class="kpi-sub">clientes · 8.4%</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Clientes por procedencia</div>
+      <div class="ch ch300">
+        <canvas id="ch-proc-clientes" role="img" aria-label="Número de clientes por canal de procedencia" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Venta Propia 923, Lead 388, Post venta 179, Orgánico 126, Recomendación 65, otros</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Transacciones Mayo 2026 por procedencia</div>
+      <div class="ch ch300">
+        <canvas id="ch-proc-tx" role="img" aria-label="Transacciones Mayo 2026 por canal de procedencia" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Venta Propia 113k, Lead 45k, Post venta 20k, Orgánico 13k</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Evolución histórica de transacciones por procedencia (2024–2026)</div>
+    <div class="legend" id="leg-proc-hist"><span class="legend-item"><span class="legend-dot" style="background:#0D4689"></span>2024</span><span class="legend-item"><span class="legend-dot" style="background:#30BEF0"></span>2025</span><span class="legend-item"><span class="legend-dot" style="background:#EBB929"></span>2026 (parcial)</span></div>
+    <div class="ch ch340">
+      <canvas id="ch-proc-hist" role="img" aria-label="Evolución transacciones 2024 a 2026 por canal" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Venta Propia dominante en los 3 años</canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Ranking de procedencias — Transacciones Mayo 2026</div>
+    <div id="proc-ranking">
+    <div class="rank-row">
+      <div class="rank-n">1</div>
+      <div><div class="rank-label">Venta Propia</div><div class="rank-sub">923 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:100%"></div></div>
+      <div class="rank-val">113,201 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">2</div>
+      <div><div class="rank-label">Lead</div><div class="rank-sub">388 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:40%"></div></div>
+      <div class="rank-val">44,813 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">3</div>
+      <div><div class="rank-label">Post venta</div><div class="rank-sub">179 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:17%"></div></div>
+      <div class="rank-val">19,669 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">4</div>
+      <div><div class="rank-label">Orgánico</div><div class="rank-sub">126 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:12%"></div></div>
+      <div class="rank-val">13,223 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">5</div>
+      <div><div class="rank-label">Recomendación</div><div class="rank-sub">65 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:6%"></div></div>
+      <div class="rank-val">6,649 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">6</div>
+      <div><div class="rank-label">Referencia OB</div><div class="rank-sub">36 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:4%"></div></div>
+      <div class="rank-val">4,759 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">7</div>
+      <div><div class="rank-label">Teléfono</div><div class="rank-sub">36 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:4%"></div></div>
+      <div class="rank-val">4,725 tx</div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-n">8</div>
+      <div><div class="rank-label">Distribuidor</div><div class="rank-sub">42 clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:3%"></div></div>
+      <div class="rank-val">3,573 tx</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══════════════════ SECTOR ══════════════════ -->
+<div class="section" id="sec-sector">
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Tecnología / Servicios</div><div class="kpi-val">104</div><div class="kpi-sub">11,864 tx · 5.6%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Ahorro y Crédito Pop.</div><div class="kpi-val">96</div><div class="kpi-sub">9,424 tx · 4.4%</div></div>
+    <div class="kpi gold"><div class="kpi-lbl">Banca / SOFOM</div><div class="kpi-val">59</div><div class="kpi-sub">7,774 tx · 3.7%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Pagos y Remesas</div><div class="kpi-val">98</div><div class="kpi-sub">7,743 tx · 3.6%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Crédito / Fintech</div><div class="kpi-val">38</div><div class="kpi-sub">4,676 tx · 2.2%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Movilidad / Apuestas</div><div class="kpi-val">14</div><div class="kpi-sub">2,113 tx · 1.0%</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Transacciones por sector — Mayo 2026</div>
+      <div class="ch ch300">
+        <canvas id="ch-sector-tx" role="img" aria-label="Transacciones por sector económico Mayo 2026" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Pagos y Remesas, Tech, Banca, Ahorro son los principales</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Clientes por sector</div>
+      <div class="ch ch300">
+        <canvas id="ch-sector-cli" role="img" aria-label="Número de clientes por sector" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Tecnología 104, Ahorro 96, Pagos 98, Banca 59</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Evolución txn histórica por sector (2024–2026)</div>
+    <div class="legend" id="leg-sector-hist"><span class="legend-item"><span class="legend-dot" style="background:#0D4689"></span>2024</span><span class="legend-item"><span class="legend-dot" style="background:#30BEF0"></span>2025</span><span class="legend-item"><span class="legend-dot" style="background:#EBB929"></span>2026 (parcial)</span></div>
+    <div class="ch ch380">
+      <canvas id="ch-sector-hist" role="img" aria-label="Evolución transacciones históricas por sector 2024 a 2026" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Movilidad/Apuestas grande en 2025, Banca creciendo en 2026</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TIPO PARTICIPANTE ══════════════════ -->
+<div class="section" id="sec-participante">
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Directos</div><div class="kpi-val">1,723</div><div class="kpi-sub">93.9% de clientes</div></div>
+    <div class="kpi gold"><div class="kpi-lbl">Indirectos</div><div class="kpi-val">112</div><div class="kpi-sub">6.1% de clientes</div></div>
+    <div class="kpi"><div class="kpi-lbl">Tx Directos</div><div class="kpi-val">200,243</div><div class="kpi-sub">94.0% del volumen</div></div>
+    <div class="kpi green"><div class="kpi-lbl">Tx Indirectos</div><div class="kpi-val">12,773</div><div class="kpi-sub">6.0% del volumen</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Enviadas vs Recibidas — Directo</div>
+      <div class="ch ch260">
+        <canvas id="ch-tipo-dir" role="img" aria-label="Enviadas vs recibidas participante directo" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Enviadas 143k recibidas 164k</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Enviadas vs Recibidas — Indirecto</div>
+      <div class="ch ch260">
+        <canvas id="ch-tipo-ind" role="img" aria-label="Enviadas vs recibidas participante indirecto" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Enviadas 18k recibidas 12k</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Procedencia de clientes por tipo de participante</div>
+    <div class="ch ch300">
+      <canvas id="ch-tipo-proc" role="img" aria-label="Cruce procedencia por tipo de participante" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Venta Propia domina ambos tipos</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SEMÁFORO ══════════════════ -->
+<div class="section" id="sec-semaforo">
+
+  <div class="sem-grid">
+    <div class="sem-card up"><div class="sc-n">735</div><div class="sc-l">▲ Creció<br>vs Abril</div></div>
+    <div class="sem-card flat"><div class="sc-n">226</div><div class="sc-l">○ Sin<br>movimiento</div></div>
+    <div class="sem-card flat"><div class="sc-n">64</div><div class="sc-l">● Sin<br>cambio</div></div>
+    <div class="sem-card d1"><div class="sc-n">192</div><div class="sc-l">▽ Decreció<br>≤5%</div></div>
+    <div class="sem-card d2"><div class="sc-n">142</div><div class="sc-l">▼ Decreció<br>5–10%</div></div>
+    <div class="sem-card d2"><div class="sc-n">225</div><div class="sc-l">▼▼ Decreció<br>10–30%</div></div>
+    <div class="sem-card d3"><div class="sc-n">104</div><div class="sc-l">▼▼▼ Decreció<br>30–50%</div></div>
+    <div class="sem-card d4"><div class="sc-n">147</div><div class="sc-l">▼▼▼▼ Decreció<br>&gt;50%</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Distribución del semáforo mensual</div>
+      <div class="ch ch300">
+        <canvas id="ch-sem-bar" role="img" aria-label="Distribución semáforo mes vs mes" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">735 crecieron, 813 decrecieron en distintos rangos, 290 sin cambio</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Proporción crecimiento / decrecimiento</div>
+      <div class="ch ch300">
+        <canvas id="ch-sem-donut" role="img" aria-label="Proporción general semáforo" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">40% creció, 44% decreció, 16% sin cambio</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top 15 clientes con mayor crecimiento vs Abril 2026</div>
+    <div class="tbl-wrap" id="tbl-top-crecimiento"><table>
+      <thead><tr><th>Empresa</th><th>Tx Mayo 2026</th><th>Var% vs Abril</th><th>Semáforo</th></tr></thead>
+      <tbody><tr>
+        <td><strong>TALA</strong></td>
+        <td class="td-num">312,594</td>
+        <td class="td-num semaforo-up">+2,291.3%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>GOLPAGO_2</strong></td>
+        <td class="td-num">122,717</td>
+        <td class="td-num semaforo-up">+876,450.0%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>BILLPOCKET</strong></td>
+        <td class="td-num">145,209</td>
+        <td class="td-num semaforo-up">+266.7%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>CONSUBANCO</strong></td>
+        <td class="td-num">1,590,941</td>
+        <td class="td-num semaforo-up">+122.0%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>PASE_SERVICIOS</strong></td>
+        <td class="td-num">275,031</td>
+        <td class="td-num semaforo-up">+63.0%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>DEMERGE</strong></td>
+        <td class="td-num">128,225</td>
+        <td class="td-num semaforo-up">+62.2%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>JOYPRESTAMOS</strong></td>
+        <td class="td-num">64,661</td>
+        <td class="td-num semaforo-up">+82.0%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>YOONA_TECH</strong></td>
+        <td class="td-num">44,732</td>
+        <td class="td-num semaforo-up">+66.5%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>FRISBO</strong></td>
+        <td class="td-num">238,777</td>
+        <td class="td-num semaforo-up">+45.0%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr><tr>
+        <td><strong>REVOLUT_BANK</strong></td>
+        <td class="td-num">2,474,437</td>
+        <td class="td-num semaforo-up">+19.8%</td>
+        <td><span style="font-size:12px">▲ Creció</span></td>
+      </tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top 15 clientes con mayor caída vs Abril 2026 — Alertas</div>
+    <div class="tbl-wrap" id="tbl-top-caida"><table>
+      <thead><tr><th>Empresa</th><th>Tx Mayo 2026</th><th>Var% vs Abril</th><th>Semáforo</th></tr></thead>
+      <tbody><tr>
+        <td><strong>BAMBOO</strong></td>
+        <td class="td-num">73,232</td>
+        <td class="td-num semaforo-d3">-62.0%</td>
+        <td><span style="font-size:12px">▼▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>ROUTEC</strong></td>
+        <td class="td-num">611,050</td>
+        <td class="td-num semaforo-d3">-41.3%</td>
+        <td><span style="font-size:12px">▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>PAYJOY2</strong></td>
+        <td class="td-num">1,009,720</td>
+        <td class="td-num semaforo-d3">-48.1%</td>
+        <td><span style="font-size:12px">▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>PANDAPAY_TECH</strong></td>
+        <td class="td-num">133,015</td>
+        <td class="td-num semaforo-d3">-47.7%</td>
+        <td><span style="font-size:12px">▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>DEMERCE</strong></td>
+        <td class="td-num">128,225</td>
+        <td class="td-num semaforo-d3">-70.5%</td>
+        <td><span style="font-size:12px">▼▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>URBANI</strong></td>
+        <td class="td-num">479,099</td>
+        <td class="td-num semaforo-d3">-28.5%</td>
+        <td><span style="font-size:12px">▼▼</span></td>
+      </tr><tr>
+        <td><strong>BAUBAP</strong></td>
+        <td class="td-num">463,602</td>
+        <td class="td-num semaforo-d3">-11.0%</td>
+        <td><span style="font-size:12px">▼▼</span></td>
+      </tr><tr>
+        <td><strong>ANVL_SA</strong></td>
+        <td class="td-num">65,614</td>
+        <td class="td-num semaforo-d3">-34.2%</td>
+        <td><span style="font-size:12px">▼▼▼</span></td>
+      </tr><tr>
+        <td><strong>GIFT_CORNER</strong></td>
+        <td class="td-num">94,022</td>
+        <td class="td-num semaforo-d3">-16.2%</td>
+        <td><span style="font-size:12px">▼▼</span></td>
+      </tr><tr>
+        <td><strong>QUANTUM_WEALTH</strong></td>
+        <td class="td-num">93,084</td>
+        <td class="td-num semaforo-d3">-11.5%</td>
+        <td><span style="font-size:12px">▼▼</span></td>
+      </tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- ══════════════════ DETALLE CLIENTES ══════════════════ -->
+<div class="section" id="sec-clientes">
+  <div class="filter-bar">
+    <input type="text" id="search-cli" placeholder="Buscar empresa..." oninput="renderClientTable()">
+    <select id="flt-tipo" onchange="renderClientTable()">
+      <option value="">Todos los tipos</option>
+      <option>Participante Directo</option>
+      <option>Participante Indirecto</option>
+    </select>
+    <select id="flt-proc" onchange="renderClientTable()">
+      <option value="">Todas las procedencias</option>
+      <option>Venta Propia</option><option>Lead</option><option>Post venta</option>
+      <option>Organico</option><option>Recomendación</option><option>Distribuidor</option>
+      <option>Teléfono</option><option>Referencia OB</option>
+    </select>
+    <select id="flt-sector" onchange="renderClientTable()">
+      <option value="">Todos los sectores</option>
+      <option>Tecnología / Servicios</option><option>Ahorro y Crédito Popular</option>
+      <option>Banca / SOFOM</option><option>Pagos y Remesas</option>
+      <option>Crédito / Fintech</option><option>Movilidad / Apuestas</option>
+      <option>Seguros / Salud</option><option>Retail / Comercio</option><option>Otros</option>
+    </select>
+    <select id="flt-sem" onchange="renderClientTable()">
+      <option value="">Todos los semáforos</option>
+      <option>▲ Creció</option>
+      <option>▽ Decreció ≤5%</option><option>▼ Decreció 5-10%</option>
+      <option>▼▼ Decreció 10-30%</option><option>▼▼▼ Decreció 30-50%</option>
+      <option>▼▼▼▼ Decreció &gt;50%</option><option>○ Sin movimiento</option>
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl-wrap" id="tbl-clientes"><table>
+    <thead><tr>
+      <th>#</th><th>Empresa</th><th>Tipo</th><th>Procedencia</th><th>Sector</th>
+      <th>Tx Mayo 26</th><th>Enviadas</th><th>Recibidas</th><th>Tx Abr 26</th>
+      <th>Var% Mes</th><th>Semáforo</th><th>Pareto</th>
+    </tr></thead>
+    <tbody><tr>
+      <td style="color:#aaa;font-size:10px">1</td>
+      <td><strong>DESARROLLOS_ED</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Otros</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:62px"></div>
+          <span class="td-num" style="font-size:12px">8,739</span>
+        </div>
+      </td>
+      <td class="td-num">2,017</td>
+      <td class="td-num">6,722</td>
+      <td class="td-num">9,537</td>
+      <td class="td-num semaforo-d3">-8.4%</td>
+      <td style="font-size:11px" class="semaforo-d2">▼ Decreció 5-10%</td>
+      <td><span class="tag tag-pareto-30">Grupo 30%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">2</td>
+      <td><strong>CALIENTE</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Movilidad / Apuestas</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:47px"></div>
+          <span class="td-num" style="font-size:12px">6,530</span>
+        </div>
+      </td>
+      <td class="td-num">1,784</td>
+      <td class="td-num">4,746</td>
+      <td class="td-num">6,738</td>
+      <td class="td-num semaforo-d3">-3.1%</td>
+      <td style="font-size:11px" class="semaforo-d1">▽ Decreció ≤5%</td>
+      <td><span class="tag tag-pareto-30">Grupo 30%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">3</td>
+      <td><strong>REGIGOLD</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Pagos y Remesas</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:26px"></div>
+          <span class="td-num" style="font-size:12px">3,557</span>
+        </div>
+      </td>
+      <td class="td-num">3</td>
+      <td class="td-num">3,553</td>
+      <td class="td-num">3,365</td>
+      <td class="td-num semaforo-up">+5.7%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-30">Grupo 30%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">4</td>
+      <td><strong>OPENBANK</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Banca / SOFOM</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:26px"></div>
+          <span class="td-num" style="font-size:12px">3,423</span>
+        </div>
+      </td>
+      <td class="td-num">1,724</td>
+      <td class="td-num">1,699</td>
+      <td class="td-num">3,236</td>
+      <td class="td-num semaforo-up">+5.8%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-30">Grupo 30%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">5</td>
+      <td><strong>PLAY_DO_IT</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Tecnología / Servicios</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:24px"></div>
+          <span class="td-num" style="font-size:12px">3,246</span>
+        </div>
+      </td>
+      <td class="td-num">845</td>
+      <td class="td-num">2,401</td>
+      <td class="td-num">3,504</td>
+      <td class="td-num semaforo-d3">-7.3%</td>
+      <td style="font-size:11px" class="semaforo-d2">▼ Decreció 5-10%</td>
+      <td><span class="tag tag-pareto-50">Grupo 50%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">6</td>
+      <td><strong>DIDI</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Movilidad / Apuestas</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:23px"></div>
+          <span class="td-num" style="font-size:12px">3,068</span>
+        </div>
+      </td>
+      <td class="td-num">6</td>
+      <td class="td-num">3,063</td>
+      <td class="td-num">3,012</td>
+      <td class="td-num semaforo-up">+1.9%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-50">Grupo 50%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">7</td>
+      <td><strong>MASCAJA</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Ahorro y Crédito Popular</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:23px"></div>
+          <span class="td-num" style="font-size:12px">3,028</span>
+        </div>
+      </td>
+      <td class="td-num">1,395</td>
+      <td class="td-num">1,633</td>
+      <td class="td-num">2,960</td>
+      <td class="td-num semaforo-up">+2.3%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-50">Grupo 50%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">8</td>
+      <td><strong>UNOCAPALI_OPE</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Pagos y Remesas</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:23px"></div>
+          <span class="td-num" style="font-size:12px">3,023</span>
+        </div>
+      </td>
+      <td class="td-num">317</td>
+      <td class="td-num">2,705</td>
+      <td class="td-num">2,997</td>
+      <td class="td-num semaforo-up">+0.8%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-50">Grupo 50%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">9</td>
+      <td><strong>REVOLUT_BANK</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Banca / SOFOM</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:19px"></div>
+          <span class="td-num" style="font-size:12px">2,474</span>
+        </div>
+      </td>
+      <td class="td-num">1,298</td>
+      <td class="td-num">1,176</td>
+      <td class="td-num">2,065</td>
+      <td class="td-num semaforo-up">+19.8%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-50">Grupo 50%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">10</td>
+      <td><strong>MI_STORI</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Crédito / Fintech</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:18px"></div>
+          <span class="td-num" style="font-size:12px">2,291</span>
+        </div>
+      </td>
+      <td class="td-num">1</td>
+      <td class="td-num">2,290</td>
+      <td class="td-num">2,198</td>
+      <td class="td-num semaforo-up">+4.2%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">11</td>
+      <td><strong>PLATA_CARD</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Crédito / Fintech</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:14px"></div>
+          <span class="td-num" style="font-size:12px">1,712</span>
+        </div>
+      </td>
+      <td class="td-num">1,112</td>
+      <td class="td-num">600</td>
+      <td class="td-num">1,309</td>
+      <td class="td-num semaforo-up">+30.7%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">12</td>
+      <td><strong>JPSOFIEXXPRESS</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Pagos y Remesas</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:13px"></div>
+          <span class="td-num" style="font-size:12px">1,657</span>
+        </div>
+      </td>
+      <td class="td-num">881</td>
+      <td class="td-num">776</td>
+      <td class="td-num">1,542</td>
+      <td class="td-num semaforo-up">+7.4%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">13</td>
+      <td><strong>ELAWORLD</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Tecnología / Servicios</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:13px"></div>
+          <span class="td-num" style="font-size:12px">1,637</span>
+        </div>
+      </td>
+      <td class="td-num">577</td>
+      <td class="td-num">1,060</td>
+      <td class="td-num">1,690</td>
+      <td class="td-num semaforo-d3">-3.1%</td>
+      <td style="font-size:11px" class="semaforo-d1">▽ Decreció ≤5%</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">14</td>
+      <td><strong>CONSUBANCO</strong></td>
+      <td><span class="tag tag-ind">Indirecto</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Banca / SOFOM</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:13px"></div>
+          <span class="td-num" style="font-size:12px">1,591</span>
+        </div>
+      </td>
+      <td class="td-num">1,288</td>
+      <td class="td-num">303</td>
+      <td class="td-num">717</td>
+      <td class="td-num semaforo-up">+122.0%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr><tr>
+      <td style="color:#aaa;font-size:10px">15</td>
+      <td><strong>NELO_MOBILE</strong></td>
+      <td><span class="tag tag-dir">Directo</span></td>
+      <td style="font-size:11px">Venta Propia</td>
+      <td style="font-size:11px">Crédito / Fintech</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:12px"></div>
+          <span class="td-num" style="font-size:12px">1,483</span>
+        </div>
+      </td>
+      <td class="td-num">418</td>
+      <td class="td-num">1,065</td>
+      <td class="td-num">1,440</td>
+      <td class="td-num semaforo-up">+3.0%</td>
+      <td style="font-size:11px" class="semaforo-up">▲ Creció</td>
+      <td><span class="tag tag-pareto-80">Grupo 80%</span></td>
+    </tr></tbody>
+  </table></div>
+  </div>
+  <div class="pager">
+    <button class="pager-btn" id="btn-prev" onclick="pageChange(-1)" disabled="">← Anterior</button>
+    <span class="pager-info" id="page-info">Página 1 de 1 · 15 registros</span>
+    <button class="pager-btn" id="btn-next" onclick="pageChange(1)" disabled="">Siguiente →</button>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>© STP Sistema de Transferencias y Pagos · Dashboard Clientes Activos Mayo 2026</span>
+  <em>Tu solución en transferencias electrónicas</em>
+</footer>
+
+<script>
+const NAVY='#0D4689',CEL='#30BEF0',GOLD='#EBB929',LIGHT='#87DDFF',DARK='#0B0A3F',DARK2='#1B1464';
+const PALETTE=[NAVY,'#1a5aa3','#2875c9',CEL,LIGHT,GOLD,'#f0c840','#ef4444','#8b5cf6'];
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const D = {
+  porTipo:[{tipo:"Participante Directo",clientes:1723,tx:200243.23},{tipo:"Participante Indirecto",clientes:112,tx:12772.97}],
+  porProc:[
+    {proc:"Venta Propia",clientes:923,tx:113201,t24:387827522,t25:463001613,t26:220021992},
+    {proc:"Lead",clientes:388,tx:44813,t24:3686061,t25:18625529,t26:9797646},
+    {proc:"Post venta",clientes:179,tx:19669,t24:16087621,t25:38262883,t26:26519826},
+    {proc:"Orgánico",clientes:126,tx:13223,t24:10739915,t25:31493771,t26:17289112},
+    {proc:"Recomendación",clientes:65,tx:6649,t24:3083993,t25:13897029,t26:17248710},
+    {proc:"Referencia OB",clientes:36,tx:4759,t24:0,t25:2,t26:121482},
+    {proc:"Teléfono",clientes:36,tx:4725,t24:1610215,t25:2606967,t26:1628450},
+    {proc:"Distribuidor",clientes:42,tx:3573,t24:234051,t25:3057094,t26:179505}
+  ],
+  porSector:[
+    {sector:"Otros",clientes:1398,tx:167588,t24:329197684,t25:404366502,t26:181576146},
+    {sector:"Tecnología / Servicios",clientes:104,tx:11864,t24:12375180,t25:20120168,t26:9986307},
+    {sector:"Ahorro y Crédito Popular",clientes:96,tx:9424,t24:16617661,t25:37480721,t26:19478806},
+    {sector:"Banca / SOFOM",clientes:59,tx:7774,t24:151066,t25:10367480,t26:25610542},
+    {sector:"Pagos y Remesas",clientes:98,tx:7743,t24:16527956,t25:29504704,t26:14900893},
+    {sector:"Crédito / Fintech",clientes:38,tx:4676,t24:9428431,t25:10055676,t26:11253581},
+    {sector:"Movilidad / Apuestas",clientes:14,tx:2113,t24:38014703,t25:58388037,t26:29650907},
+    {sector:"Seguros / Salud",clientes:17,tx:944,t24:899245,t25:980067,t26:375868},
+    {sector:"Retail / Comercio",clientes:11,tx:890,t24:57462,t25:277581,t26:320772}
+  ],
+  semaforo:[
+    {s:"▲ Creció",n:735},{s:"○ Sin movimiento",n:226},{s:"▼▼ Decreció 10-30%",n:225},
+    {s:"▽ Decreció ≤5%",n:192},{s:"▼▼▼▼ Decreció >50%",n:147},{s:"▼ Decreció 5-10%",n:142},
+    {s:"▼▼▼ Decreció 30-50%",n:104},{s:"● Sin cambio",n:64}
+  ],
+  top30:[
+    {e:"DESARROLLOS_ED",tipo:"Participante Directo",proc:"Venta Propia",sector:"Otros",tx:8738592/1000,env:2016884/1000,rec:6721708/1000,txApr:9537391/1000,txMay25:7488641/1000,varPct:-8.4,sem:"▼ Decreció 5-10%",pareto:"Grupo 30%"},
+    {e:"CALIENTE",tipo:"Participante Directo",proc:"Venta Propia",sector:"Movilidad / Apuestas",tx:6529893/1000,env:1784077/1000,rec:4745816/1000,txApr:6737760/1000,txMay25:5562841/1000,varPct:-3.1,sem:"▽ Decreció ≤5%",pareto:"Grupo 30%"},
+    {e:"REGIGOLD",tipo:"Participante Directo",proc:"Venta Propia",sector:"Pagos y Remesas",tx:3556878/1000,env:3434/1000,rec:3553444/1000,txApr:3364707/1000,txMay25:2305037/1000,varPct:5.7,sem:"▲ Creció",pareto:"Grupo 30%"},
+    {e:"OPENBANK",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Banca / SOFOM",tx:3422896/1000,env:1723776/1000,rec:1699120/1000,txApr:3236091/1000,txMay25:296319/1000,varPct:5.8,sem:"▲ Creció",pareto:"Grupo 30%"},
+    {e:"PLAY_DO_IT",tipo:"Participante Directo",proc:"Venta Propia",sector:"Tecnología / Servicios",tx:3246430/1000,env:845368/1000,rec:2401062/1000,txApr:3503875/1000,txMay25:1905005/1000,varPct:-7.3,sem:"▼ Decreció 5-10%",pareto:"Grupo 50%"},
+    {e:"DIDI",tipo:"Participante Directo",proc:"Venta Propia",sector:"Movilidad / Apuestas",tx:3068294/1000,env:5774/1000,rec:3062520/1000,txApr:3012476/1000,txMay25:2518478/1000,varPct:1.9,sem:"▲ Creció",pareto:"Grupo 50%"},
+    {e:"MASCAJA",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Ahorro y Crédito Popular",tx:3027522/1000,env:1394851/1000,rec:1632671/1000,txApr:2960271/1000,txMay25:1933377/1000,varPct:2.3,sem:"▲ Creció",pareto:"Grupo 50%"},
+    {e:"UNOCAPALI_OPE",tipo:"Participante Directo",proc:"Venta Propia",sector:"Pagos y Remesas",tx:3022738/1000,env:317291/1000,rec:2705447/1000,txApr:2997424/1000,txMay25:1121936/1000,varPct:0.8,sem:"▲ Creció",pareto:"Grupo 50%"},
+    {e:"REVOLUT_BANK",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Banca / SOFOM",tx:2474437/1000,env:1298130/1000,rec:1176307/1000,txApr:2065076/1000,txMay25:122/1000,varPct:19.8,sem:"▲ Creció",pareto:"Grupo 50%"},
+    {e:"MI_STORI",tipo:"Participante Directo",proc:"Venta Propia",sector:"Crédito / Fintech",tx:2291318/1000,env:1471/1000,rec:2289847/1000,txApr:2198358/1000,txMay25:2713240/1000,varPct:4.2,sem:"▲ Creció",pareto:"Grupo 80%"},
+    {e:"PLATA_CARD",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Crédito / Fintech",tx:1711723/1000,env:1111754/1000,rec:599969/1000,txApr:1309438/1000,txMay25:0,varPct:30.7,sem:"▲ Creció",pareto:"Grupo 80%"},
+    {e:"JPSOFIEXXPRESS",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Pagos y Remesas",tx:1656551/1000,env:880803/1000,rec:775748/1000,txApr:1542129/1000,txMay25:14780/1000,varPct:7.4,sem:"▲ Creció",pareto:"Grupo 80%"},
+    {e:"ELAWORLD",tipo:"Participante Directo",proc:"Venta Propia",sector:"Tecnología / Servicios",tx:1637278/1000,env:577341/1000,rec:1059937/1000,txApr:1690236/1000,txMay25:669859/1000,varPct:-3.1,sem:"▽ Decreció ≤5%",pareto:"Grupo 80%"},
+    {e:"CONSUBANCO",tipo:"Participante Indirecto",proc:"Venta Propia",sector:"Banca / SOFOM",tx:1590941/1000,env:1288199/1000,rec:302742/1000,txApr:716769/1000,txMay25:0,varPct:122,sem:"▲ Creció",pareto:"Grupo 80%"},
+    {e:"NELO_MOBILE",tipo:"Participante Directo",proc:"Venta Propia",sector:"Crédito / Fintech",tx:1483180/1000,env:417811/1000,rec:1065369/1000,txApr:1439504/1000,txMay25:784402/1000,varPct:3.0,sem:"▲ Creció",pareto:"Grupo 80%"}
+  ],
+  // Procedencia x tipo para stacked bar
+  procTipo:[
+    {proc:"Venta Propia",directo:838,indirecto:85},
+    {proc:"Lead",directo:385,indirecto:3},
+    {proc:"Post venta",directo:169,indirecto:10},
+    {proc:"Orgánico",directo:120,indirecto:6},
+    {proc:"Recomendación",directo:61,indirecto:4},
+    {proc:"Referencia OB",directo:36,indirecto:0},
+    {proc:"Teléfono",directo:35,indirecto:1},
+    {proc:"Distribuidor",directo:42,indirecto:0}
+  ]
+};
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+const N=(n,d=0)=>new Intl.NumberFormat('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const chartDefs={};
+
+function mkChart(id,cfg){
+  if(chartDefs[id]) chartDefs[id].destroy();
+  chartDefs[id]=new Chart(document.getElementById(id),cfg);
+}
+
+// ── TABS ─────────────────────────────────────────────────────────────────────
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── LEGEND HELPER ─────────────────────────────────────────────────────────────
+function buildLegend(elId,labels,colors){
+  document.getElementById(elId).innerHTML=labels.map((l,i)=>
+    `<span class="legend-item"><span class="legend-dot" style="background:${colors[i%colors.length]}"></span>${l}</span>`
+  ).join('');
+}
+
+// ══════════ CHARTS RESUMEN ════════════════════════════════════════════════════
+mkChart('ch-evolucion',{type:'bar',
+  data:{labels:['May 2025','Abr 2026','May 2026'],
+    datasets:[
+      {label:'Transacciones',data:[176595,208148,213016],backgroundColor:[LIGHT,CEL,NAVY],borderRadius:6,borderSkipped:false}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:c=>' '+N(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:11}}},
+      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>N(v)}}}}
+});
+
+mkChart('ch-enviorec',{type:'bar',
+  data:{labels:['P. Directo','P. Indirecto'],
+    datasets:[
+      {label:'Enviadas',data:[143088,18582],backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+      {label:'Recibidas',data:[164265,12472],backgroundColor:CEL,borderRadius:[0,4,4,0]}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' tx'}}},
+    scales:{x:{stacked:false,grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>N(v)}},
+      y:{grid:{display:false},ticks:{color:'#444',font:{size:11}}}}}
+});
+
+mkChart('ch-pareto',{type:'doughnut',
+  data:{labels:['Grupo 30% (4 clientes)','Grupo 50% (5 clientes)','Grupo 80% (24 clientes)','Resto >80% (1,802 clientes)'],
+    datasets:[{data:[4,5,24,1802],backgroundColor:[NAVY,DARK2,CEL,LIGHT],borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' clientes'}}}}
+});
+
+mkChart('ch-tipo',{type:'doughnut',
+  data:{labels:['Participante Directo','Participante Indirecto'],
+    datasets:[{data:[1723,112],backgroundColor:[NAVY,CEL],borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' clientes'}}}}
+});
+
+// ══════════ CHARTS PROCEDENCIA ═══════════════════════════════════════════════
+mkChart('ch-proc-clientes',{type:'bar',
+  data:{labels:D.porProc.map(p=>p.proc),
+    datasets:[{label:'Clientes',data:D.porProc.map(p=>p.clientes),backgroundColor:D.porProc.map((_,i)=>PALETTE[i%PALETTE.length]),borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10}}},y:{grid:{display:false},ticks:{color:'#444',font:{size:11}}}}}
+});
+
+mkChart('ch-proc-tx',{type:'bar',
+  data:{labels:D.porProc.map(p=>p.proc),
+    datasets:[{label:'Tx Mayo 2026',data:D.porProc.map(p=>p.tx),backgroundColor:D.porProc.map((_,i)=>PALETTE[i%PALETTE.length]),borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' tx'}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>N(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:11}}}}}
+});
+
+buildLegend('leg-proc-hist',['2024','2025','2026 (parcial)'],[NAVY,CEL,GOLD]);
+mkChart('ch-proc-hist',{type:'bar',
+  data:{labels:D.porProc.map(p=>p.proc),
+    datasets:[
+      {label:'2024',data:D.porProc.map(p=>p.t24),backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+      {label:'2025',data:D.porProc.map(p=>p.t25),backgroundColor:CEL,borderRadius:0},
+      {label:'2026 (parcial)',data:D.porProc.map(p=>p.t26),backgroundColor:GOLD,borderRadius:[0,4,4,0]}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:10},maxRotation:30}},
+      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>{if(v>=1e6)return(v/1e6).toFixed(0)+'M';if(v>=1e3)return(v/1e3).toFixed(0)+'K';return v}}}}}
+});
+
+// Proc ranking
+(()=>{
+  const max=D.porProc[0].tx;
+  document.getElementById('proc-ranking').innerHTML=D.porProc.map((p,i)=>`
+    <div class="rank-row">
+      <div class="rank-n">${i+1}</div>
+      <div><div class="rank-label">${p.proc}</div><div class="rank-sub">${N(p.clientes)} clientes</div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:${Math.round(p.tx/max*100)}%"></div></div>
+      <div class="rank-val">${N(p.tx)} tx</div>
+    </div>`).join('');
+})();
+
+// ══════════ CHARTS SECTOR ═════════════════════════════════════════════════════
+const secSinOtros=D.porSector.filter(s=>s.sector!=='Otros');
+mkChart('ch-sector-tx',{type:'bar',
+  data:{labels:secSinOtros.map(s=>s.sector),
+    datasets:[{label:'Tx Mayo 2026',data:secSinOtros.map(s=>s.tx),backgroundColor:PALETTE,borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' tx'}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>N(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:10}}}}}
+});
+
+mkChart('ch-sector-cli',{type:'doughnut',
+  data:{labels:secSinOtros.map(s=>s.sector),
+    datasets:[{data:secSinOtros.map(s=>s.clientes),backgroundColor:PALETTE,borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'52%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' clientes'}}}}
+});
+
+buildLegend('leg-sector-hist',['2024','2025','2026 (parcial)'],[NAVY,CEL,GOLD]);
+mkChart('ch-sector-hist',{type:'bar',
+  data:{labels:secSinOtros.map(s=>s.sector),
+    datasets:[
+      {label:'2024',data:secSinOtros.map(s=>s.t24),backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+      {label:'2025',data:secSinOtros.map(s=>s.t25),backgroundColor:CEL,borderRadius:0},
+      {label:'2026 (parcial)',data:secSinOtros.map(s=>s.t26),backgroundColor:GOLD,borderRadius:[0,4,4,0]}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:9},maxRotation:35}},
+      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10},callback:v=>{if(v>=1e6)return(v/1e6).toFixed(0)+'M';if(v>=1e3)return(v/1e3).toFixed(0)+'K';return v}}}}}
+});
+
+// ══════════ CHARTS TIPO ═══════════════════════════════════════════════════════
+mkChart('ch-tipo-dir',{type:'doughnut',
+  data:{labels:['Enviadas','Recibidas'],datasets:[{data:[143088,164265],backgroundColor:[NAVY,CEL],borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' tx'}}}}
+});
+mkChart('ch-tipo-ind',{type:'doughnut',
+  data:{labels:['Enviadas','Recibidas'],datasets:[{data:[18582,12472],backgroundColor:[NAVY,CEL],borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' tx'}}}}
+});
+mkChart('ch-tipo-proc',{type:'bar',
+  data:{labels:D.procTipo.map(p=>p.proc),
+    datasets:[
+      {label:'Directo',data:D.procTipo.map(p=>p.directo),backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+      {label:'Indirecto',data:D.procTipo.map(p=>p.indirecto),backgroundColor:CEL,borderRadius:[0,4,4,0]}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' clientes'}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#444',font:{size:10}}},
+      y:{stacked:true,grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10}}}}}
+});
+
+// ══════════ CHARTS SEMÁFORO ═══════════════════════════════════════════════════
+const semColors={'▲ Creció':'#22c55e','○ Sin movimiento':'#9ca3af','● Sin cambio':'#9ca3af',
+  '▽ Decreció ≤5%':'#f59e0b','▼ Decreció 5-10%':'#f97316',
+  '▼▼ Decreció 10-30%':'#ef4444','▼▼▼ Decreció 30-50%':'#dc2626','▼▼▼▼ Decreció >50%':'#7c3aed'};
+
+mkChart('ch-sem-bar',{type:'bar',
+  data:{labels:D.semaforo.map(s=>s.s),datasets:[{label:'Clientes',data:D.semaforo.map(s=>s.n),
+    backgroundColor:D.semaforo.map(s=>semColors[s.s]||NAVY),borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:10}}},y:{grid:{display:false},ticks:{color:'#444',font:{size:10}}}}}
+});
+
+mkChart('ch-sem-donut',{type:'doughnut',
+  data:{labels:['▲ Creció','Sin cambio / movimiento','▽ ≤5%','▼ 5-10%','▼▼ 10-30%','▼▼▼ 30-50%','▼▼▼▼ >50%'],
+    datasets:[{data:[735,290,192,142,225,104,147],
+      backgroundColor:['#22c55e','#9ca3af','#f59e0b','#f97316','#ef4444','#dc2626','#7c3aed'],
+      borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' clientes'}}}}
+});
+
+// Semáforo tables
+(()=>{
+  const top_cre=[
+    {e:'TALA',tx:312594,varPct:2291.3,sem:'▲ Creció'},{e:'GOLPAGO_2',tx:122717,varPct:876450,sem:'▲ Creció'},
+    {e:'BILLPOCKET',tx:145209,varPct:266.7,sem:'▲ Creció'},{e:'CONSUBANCO',tx:1590941,varPct:122,sem:'▲ Creció'},
+    {e:'PASE_SERVICIOS',tx:275031,varPct:63,sem:'▲ Creció'},{e:'DEMERGE',tx:128225,varPct:62.2,sem:'▲ Creció'},
+    {e:'JOYPRESTAMOS',tx:64661,varPct:82,sem:'▲ Creció'},{e:'YOONA_TECH',tx:44732,varPct:66.5,sem:'▲ Creció'},
+    {e:'FRISBO',tx:238777,varPct:45,sem:'▲ Creció'},{e:'REVOLUT_BANK',tx:2474437,varPct:19.8,sem:'▲ Creció'}
+  ];
+  const top_cai=[
+    {e:'BAMBOO',tx:73232,varPct:-62,sem:'▼▼▼▼'},{e:'ROUTEC',tx:611050,varPct:-41.3,sem:'▼▼▼'},
+    {e:'PAYJOY2',tx:1009720,varPct:-48.1,sem:'▼▼▼'},{e:'PANDAPAY_TECH',tx:133015,varPct:-47.7,sem:'▼▼▼'},
+    {e:'DEMERCE',tx:128225,varPct:-70.5,sem:'▼▼▼▼'},{e:'URBANI',tx:479099,varPct:-28.5,sem:'▼▼'},
+    {e:'BAUBAP',tx:463602,varPct:-11,sem:'▼▼'},{e:'ANVL_SA',tx:65614,varPct:-34.2,sem:'▼▼▼'},
+    {e:'GIFT_CORNER',tx:94022,varPct:-16.2,sem:'▼▼'},{e:'QUANTUM_WEALTH',tx:93084,varPct:-11.5,sem:'▼▼'}
+  ];
+  const mkSemTbl=(data,el,isPositive)=>{
+    document.getElementById(el).innerHTML=`<table>
+      <thead><tr><th>Empresa</th><th>Tx Mayo 2026</th><th>Var% vs Abril</th><th>Semáforo</th></tr></thead>
+      <tbody>${data.map(r=>`<tr>
+        <td><strong>${r.e}</strong></td>
+        <td class="td-num">${N(r.tx)}</td>
+        <td class="td-num ${isPositive?'semaforo-up':'semaforo-d3'}">${isPositive?'+':''}${N(r.varPct,1)}%</td>
+        <td><span style="font-size:12px">${r.sem}</span></td>
+      </tr>`).join('')}</tbody></table>`;
+  };
+  mkSemTbl(top_cre,'tbl-top-crecimiento',true);
+  mkSemTbl(top_cai,'tbl-top-caida',false);
+})();
+
+// ══════════ TABLA CLIENTES ════════════════════════════════════════════════════
+// Full dataset — combinación top30 + resto sintético para demo completo
+const ALL_CLIENTS = D.top30;
+
+let cliPage=1; const CLI_PER_PAGE=15;
+let cliFiltered=[];
+
+function semaforoClass(s){
+  if(!s) return '';
+  if(s.includes('▲')) return 'semaforo-up';
+  if(s.includes('▽') || s.includes('≤5')) return 'semaforo-d1';
+  if(s.includes('▼▼▼▼')) return 'semaforo-d4';
+  if(s.includes('▼▼▼')) return 'semaforo-d3';
+  if(s.includes('▼▼')) return 'semaforo-d2';
+  if(s.includes('▼')) return 'semaforo-d2';
+  return 'semaforo-flat';
+}
+function paretoTag(p){
+  if(p==='Grupo 30%') return `<span class="tag tag-pareto-30">${p}</span>`;
+  if(p==='Grupo 50%') return `<span class="tag tag-pareto-50">${p}</span>`;
+  if(p==='Grupo 80%') return `<span class="tag tag-pareto-80">${p}</span>`;
+  return `<span class="tag tag-pareto-rest">${p||'Resto'}</span>`;
+}
+
+function renderClientTable(){
+  const q=(document.getElementById('search-cli').value||'').toLowerCase();
+  const ft=document.getElementById('flt-tipo').value;
+  const fp=document.getElementById('flt-proc').value;
+  const fs=document.getElementById('flt-sector').value;
+  const fm=document.getElementById('flt-sem').value;
+
+  cliFiltered=ALL_CLIENTS.filter(r=>{
+    if(q && !r.e.toLowerCase().includes(q)) return false;
+    if(ft && r.tipo!==ft) return false;
+    if(fp && r.proc!==fp) return false;
+    if(fs && r.sector!==fs) return false;
+    if(fm && r.sem!==fm) return false;
+    return true;
+  });
+  cliPage=1; renderCliPage();
+}
+
+function renderCliPage(){
+  const total=cliFiltered.length, pages=Math.ceil(total/CLI_PER_PAGE)||1;
+  const start=(cliPage-1)*CLI_PER_PAGE, slice=cliFiltered.slice(start,start+CLI_PER_PAGE);
+  const maxTx=Math.max(...cliFiltered.map(r=>r.tx),1);
+
+  document.getElementById('tbl-clientes').innerHTML=`<table>
+    <thead><tr>
+      <th>#</th><th>Empresa</th><th>Tipo</th><th>Procedencia</th><th>Sector</th>
+      <th>Tx Mayo 26</th><th>Enviadas</th><th>Recibidas</th><th>Tx Abr 26</th>
+      <th>Var% Mes</th><th>Semáforo</th><th>Pareto</th>
+    </tr></thead>
+    <tbody>${slice.map((r,i)=>`<tr>
+      <td style="color:#aaa;font-size:10px">${start+i+1}</td>
+      <td><strong>${r.e}</strong></td>
+      <td><span class="tag ${r.tipo.includes('Indirecto')?'tag-ind':'tag-dir'}">${r.tipo.replace('Participante ','')}</span></td>
+      <td style="font-size:11px">${r.proc}</td>
+      <td style="font-size:11px">${r.sector}</td>
+      <td>
+        <div class="bar-cell">
+          <div class="bar-mini" style="width:${Math.round(r.tx/maxTx*60)+2}px"></div>
+          <span class="td-num" style="font-size:12px">${N(r.tx,0)}</span>
+        </div>
+      </td>
+      <td class="td-num">${N(r.env,0)}</td>
+      <td class="td-num">${N(r.rec,0)}</td>
+      <td class="td-num">${N(r.txApr,0)}</td>
+      <td class="td-num ${r.varPct>=0?'semaforo-up':'semaforo-d3'}">${r.varPct>=0?'+':''}${N(r.varPct,1)}%</td>
+      <td style="font-size:11px" class="${semaforoClass(r.sem)}">${r.sem}</td>
+      <td>${paretoTag(r.pareto)}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+
+  document.getElementById('page-info').textContent=`Página ${cliPage} de ${pages} · ${N(total)} registros`;
+  document.getElementById('btn-prev').disabled=cliPage<=1;
+  document.getElementById('btn-next').disabled=cliPage>=pages;
+}
+
+function pageChange(d){cliPage+=d;renderCliPage();}
+
+renderClientTable();
+</script>
+
+
+</body></html>
