@@ -12,50 +12,41 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0D4689;--celeste:#30BEF0;--gold:#EBB929;--light:#87DDFF;--dark:#0B0A3F;--gray:#E8E8E8;--bg:#F0F4F8;--text:#1A1A2E}
 body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
-
 header{background:var(--navy);padding:13px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(13,70,137,.35)}
 .logo{display:flex;align-items:center;gap:12px}
 .logo-ball{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0D4689,#30BEF0);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .logo-ball span{color:#fff;font-weight:900;font-size:12px}
 .logo h1{color:#fff;font-size:15px;font-weight:700;line-height:1.2}
 .logo p{color:var(--celeste);font-size:10px;font-style:italic}
-.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpills{display:flex;gap:8px;flex-wrap:wrap}
 .hpill{background:rgba(48,190,240,.12);border:1px solid rgba(48,190,240,.3);color:var(--celeste);padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700}
-
 nav{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);display:flex;padding:0 28px;overflow-x:auto;gap:2px}
-nav button{background:transparent;border:none;color:rgba(255,255,255,.5);padding:10px 16px;font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s}
+nav button{background:transparent;border:none;color:rgba(255,255,255,.5);padding:10px 15px;font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s}
 nav button.active,nav button:hover{color:#fff;border-bottom-color:var(--celeste)}
-
 main{max-width:1280px;margin:0 auto;padding:22px 22px 60px}
 .section{display:none}.section.active{display:block}
-
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:22px}
 .kpi{background:#fff;border-radius:10px;padding:16px 18px;border-top:4px solid var(--celeste);box-shadow:0 1px 5px rgba(13,70,137,.08)}
 .kpi.gold{border-top-color:var(--gold)}.kpi.green{border-top-color:#22c55e}.kpi.red{border-top-color:#ef4444}.kpi.purple{border-top-color:#8b5cf6}
 .kpi-lbl{font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
 .kpi-val{font-size:24px;font-weight:900;color:var(--navy);line-height:1}
 .kpi-sub{font-size:10px;color:#999;margin-top:4px}
 .kpi-delta{font-size:10px;margin-top:3px;font-weight:700}
-.kpi-delta.up{color:#22c55e}.kpi-delta.down{color:#ef4444}
-
+.up{color:#22c55e}.dn{color:#ef4444}
 .card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 5px rgba(13,70,137,.08);margin-bottom:18px}
 .card-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:7px}
 .card-title::before{content:'';display:block;width:3px;height:15px;background:var(--celeste);border-radius:2px;flex-shrink:0}
-
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
 .ch{position:relative;width:100%}
-.ch220{height:220px}.ch260{height:260px}.ch300{height:300px}.ch340{height:340px}.ch380{height:380px}
-
+.ch220{height:220px}.ch260{height:260px}.ch280{height:280px}.ch300{height:300px}.ch340{height:340px}.ch380{height:380px}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .li{display:flex;align-items:center;gap:4px;font-size:10px;color:#555}
 .ld{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:11px}
-thead th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;cursor:pointer;user-select:none}
-thead th:hover{background:#0a356e}
+thead th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
 tbody tr:hover td{background:#F7FAFD}
 tbody td{padding:8px 10px;border-bottom:1px solid #F0F4F8;vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
@@ -64,7 +55,6 @@ tbody tr:last-child td{border-bottom:none}
 .tag-dir{background:#dbeafe;color:#1e40af}.tag-ind{background:#fef3c7;color:#92400e}
 .bar-cell{display:flex;align-items:center;gap:5px}
 .bm{height:5px;background:var(--celeste);border-radius:2px;min-width:2px}
-
 .filter-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .filter-bar input,.filter-bar select{padding:7px 11px;border:1.5px solid var(--gray);border-radius:6px;font-family:'Roboto',sans-serif;font-size:11px;outline:none;transition:border .15s}
 .filter-bar input:focus,.filter-bar select:focus{border-color:var(--celeste)}
@@ -74,7 +64,6 @@ tbody tr:last-child td{border-bottom:none}
 .pb:hover:not(:disabled){border-color:var(--navy);color:var(--navy)}
 .pb:disabled{opacity:.35;cursor:default}
 .pi{font-size:10px;color:#888}
-
 .rank-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #F0F4F8}
 .rank-row:last-child{border-bottom:none}
 .rn{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -83,7 +72,6 @@ tbody tr:last-child td{border-bottom:none}
 .rbw{width:100px;height:5px;background:#F0F4F8;border-radius:3px;overflow:hidden;flex-shrink:0}
 .rb{height:100%;background:var(--celeste);border-radius:3px}
 .rv{font-size:11px;font-weight:700;color:var(--navy);min-width:55px;text-align:right}
-
 footer{background:var(--navy);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
 footer span{color:rgba(255,255,255,.5);font-size:10px}
 footer em{color:var(--celeste);font-size:10px}
@@ -99,7 +87,7 @@ footer em{color:var(--celeste);font-size:10px}
       <p>Tu solución en transferencias electrónicas</p>
     </div>
   </div>
-  <div class="header-pills">
+  <div class="hpills">
     <span class="hpill">1,782 clientes activos</span>
     <span class="hpill">May 2026 · 74.9M tx</span>
     <span class="hpill">17 meses de historial</span>
@@ -108,6 +96,7 @@ footer em{color:var(--celeste);font-size:10px}
 
 <nav>
   <button class="active" onclick="showTab('resumen',this)">Resumen General</button>
+  <button onclick="showTab('canal',this)">Por Canal</button>
   <button onclick="showTab('sector',this)">Por Sector</button>
   <button onclick="showTab('estado',this)">Por Estado</button>
   <button onclick="showTab('participante',this)">Tipo Participante</button>
@@ -121,7 +110,7 @@ footer em{color:var(--celeste);font-size:10px}
 <div class="section active" id="sec-resumen">
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-lbl">Clientes activos 2026</div><div class="kpi-val">1,782</div><div class="kpi-sub">empresas únicas</div><div class="kpi-delta up">▲ +196 vs 2025</div></div>
-    <div class="kpi gold"><div class="kpi-lbl">Tx totales 2025</div><div class="kpi-val">681M</div><div class="kpi-sub">transacciones</div></div>
+    <div class="kpi gold"><div class="kpi-lbl">Tx totales 2025</div><div class="kpi-val">681M</div><div class="kpi-sub">12 meses completos</div></div>
     <div class="kpi gold"><div class="kpi-lbl">Tx totales 2026</div><div class="kpi-val">365M</div><div class="kpi-sub">ene–may (5 meses)</div></div>
     <div class="kpi green"><div class="kpi-lbl">Monto 2025</div><div class="kpi-val">$6.8B</div><div class="kpi-sub">MXN acumulado</div></div>
     <div class="kpi green"><div class="kpi-lbl">Monto 2026</div><div class="kpi-val">$3.3B</div><div class="kpi-sub">MXN ene–may</div></div>
@@ -144,6 +133,47 @@ footer em{color:var(--celeste);font-size:10px}
   <div class="card">
     <div class="card-title">Monto mensual (MXN)</div>
     <div class="ch ch260"><canvas id="ch-monto"></canvas></div>
+  </div>
+</div>
+
+<!-- ══ CANAL ══ -->
+<div class="section" id="sec-canal">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Venta Propia</div><div class="kpi-val">903</div><div class="kpi-sub">clientes · 844M tx</div></div>
+    <div class="kpi gold"><div class="kpi-lbl">Post Venta</div><div class="kpi-val">181</div><div class="kpi-sub">clientes · 100M tx</div></div>
+    <div class="kpi"><div class="kpi-lbl">Orgánico</div><div class="kpi-val">126</div><div class="kpi-sub">clientes · 54M tx</div></div>
+    <div class="kpi green"><div class="kpi-lbl">Recomendación</div><div class="kpi-val">83</div><div class="kpi-sub">clientes · 31M tx</div><div class="kpi-delta up">▲ creciendo en 2026</div></div>
+    <div class="kpi"><div class="kpi-lbl">Lead</div><div class="kpi-val">388</div><div class="kpi-sub">clientes · 30M tx</div></div>
+    <div class="kpi"><div class="kpi-lbl">Otros canales</div><div class="kpi-val">172</div><div class="kpi-sub">Distrib · Tel · Ref OB</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Transacciones por canal (total histórico)</div>
+      <div class="ch ch300"><canvas id="ch-canal-tx"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Clientes por canal</div>
+      <div class="ch ch300"><canvas id="ch-canal-cli"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">2025 vs 2026 por canal de procedencia</div>
+    <div class="ch ch300"><canvas id="ch-canal-year"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Evolución mensual por canal — Top 5</div>
+    <div class="legend" id="leg-canal-mo"></div>
+    <div class="ch ch340"><canvas id="ch-canal-mo"></canvas></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Ranking canales — Tx y Monto</div>
+      <div id="canal-ranking"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Enviadas vs Recibidas por canal</div>
+      <div class="ch ch300"><canvas id="ch-canal-envio"></canvas></div>
+    </div>
   </div>
 </div>
 
@@ -235,7 +265,7 @@ footer em{color:var(--celeste);font-size:10px}
   </div>
   <div class="grid2">
     <div class="card">
-      <div class="card-title">Integrado vs No Integrado — clientes y tx</div>
+      <div class="card-title">Integrado vs No Integrado</div>
       <div class="ch ch280"><canvas id="ch-integ"></canvas></div>
     </div>
     <div class="card">
@@ -254,7 +284,6 @@ footer em{color:var(--celeste);font-size:10px}
       <option>Juegos y Apuestas</option><option>Préstamo, Crédito y Factoraje</option>
       <option>IFPE y SOFIPO</option><option>Sofom</option><option>Institución de Banca Múltiple</option>
       <option>Comercio</option><option>Software</option><option>Pasarela / Procesador de Pagos</option>
-      <option>Servicios</option><option>Consultoría</option>
     </select>
     <select id="sc-tipo" onchange="renderCli()">
       <option value="">Todos los tipos</option>
@@ -277,7 +306,6 @@ footer em{color:var(--celeste);font-size:10px}
 </div>
 
 </main>
-
 <footer>
   <span>© STP Sistema de Transferencias y Pagos · Dashboard Transaccional 2025–2026</span>
   <em>Tu solución en transferencias electrónicas</em>
@@ -288,122 +316,137 @@ const NAVY='#0D4689',CEL='#30BEF0',GOLD='#EBB929',LIGHT='#87DDFF',DARK='#1B1464'
 const PAL=[NAVY,'#1a5aa3','#2875c9',CEL,LIGHT,GOLD,'#f0c840','#ef4444','#8b5cf6','#22c55e'];
 const charts={};
 
-// ── DATA ──────────────────────────────────────────────────────────────────────
-const MONTHLY = [{"label": "Ene 2025.0", "anio": 2025, "mes": 1, "tx": 47382156, "monto": 471943774958.45, "clientes": 1076, "enviadas": 14692180, "recibidas": 32689976}, {"label": "Feb 2025.0", "anio": 2025, "mes": 2, "tx": 46699146, "monto": 451579880418.47, "clientes": 1107, "enviadas": 14646074, "recibidas": 32053072}, {"label": "Mar 2025.0", "anio": 2025, "mes": 3, "tx": 53313296, "monto": 519707354610.79, "clientes": 1128, "enviadas": 16120227, "recibidas": 37193069}, {"label": "Abr 2025.0", "anio": 2025, "mes": 4, "tx": 51797580, "monto": 490952622518.13, "clientes": 1167, "enviadas": 15690348, "recibidas": 36107232}, {"label": "May 2025.0", "anio": 2025, "mes": 5, "tx": 53669846, "monto": 515643728840.24, "clientes": 1201, "enviadas": 16125531, "recibidas": 37544315}, {"label": "Jun 2025.0", "anio": 2025, "mes": 6, "tx": 54578910, "monto": 515059395678.68, "clientes": 1223, "enviadas": 15143829, "recibidas": 39435081}, {"label": "Jul 2025.0", "anio": 2025, "mes": 7, "tx": 55645695, "monto": 593427140060.47, "clientes": 1270, "enviadas": 15644273, "recibidas": 40001422}, {"label": "Ago 2025.0", "anio": 2025, "mes": 8, "tx": 54627862, "monto": 613724353172.43, "clientes": 1294, "enviadas": 15357704, "recibidas": 39270158}, {"label": "Sep 2025.0", "anio": 2025, "mes": 9, "tx": 64233054, "monto": 614085447409.2, "clientes": 1328, "enviadas": 18889546, "recibidas": 45343508}, {"label": "Oct 2025.0", "anio": 2025, "mes": 10, "tx": 64644611, "monto": 647753754476.97, "clientes": 1374, "enviadas": 19118805, "recibidas": 45525806}, {"label": "Nov 2025.0", "anio": 2025, "mes": 11, "tx": 59863415, "monto": 590219502729.21, "clientes": 1402, "enviadas": 17126586, "recibidas": 42736829}, {"label": "Dic 2025.0", "anio": 2025, "mes": 12, "tx": 74530228, "monto": 749314601781.96, "clientes": 1451, "enviadas": 20869794, "recibidas": 53660434}, {"label": "Ene 2026.0", "anio": 2026, "mes": 1, "tx": 66117452, "monto": 737660015460.83, "clientes": 1483, "enviadas": 18626347, "recibidas": 47491105}, {"label": "Feb 2026.0", "anio": 2026, "mes": 2, "tx": 67272213, "monto": 729057942064.78, "clientes": 1512, "enviadas": 19683556, "recibidas": 47588657}, {"label": "Mar 2026.0", "anio": 2026, "mes": 3, "tx": 81340207, "monto": 771359392157.17, "clientes": 1596, "enviadas": 23965439, "recibidas": 57374768}, {"label": "Abr 2026.0", "anio": 2026, "mes": 4, "tx": 75432357, "monto": 685476837084.02, "clientes": 1605, "enviadas": 23246724, "recibidas": 52185633}, {"label": "May 2026.0", "anio": 2026, "mes": 5, "tx": 74851384, "monto": 653204445925.52, "clientes": 1613, "enviadas": 23674134, "recibidas": 51177250}];
-const SECTOR_AGG = [{"sector_comercial": "Juegos y Apuestas", "clientes": 26, "tx": 367905660, "monto": 360327985796.88}, {"sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 250, "tx": 234103986, "monto": 984126981456.61}, {"sector_comercial": "IFPE y SOFIPO", "clientes": 114, "tx": 160425644, "monto": 3373307153410.04}, {"sector_comercial": "Sofom", "clientes": 279, "tx": 69673644, "monto": 572988502818.05}, {"sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "clientes": 8, "tx": 41913776, "monto": 217576921176.21}, {"sector_comercial": "Comercio", "clientes": 300, "tx": 30577046, "monto": 204960532538.52}, {"sector_comercial": "Software", "clientes": 264, "tx": 29478388, "monto": 207564575122.2}, {"sector_comercial": "Pasarela / Procesador de Pagos", "clientes": 70, "tx": 29344809, "monto": 310531220173.58}, {"sector_comercial": "Consultor\u00eda", "clientes": 141, "tx": 22256891, "monto": 141592812206.65}, {"sector_comercial": "Servicios", "clientes": 535, "tx": 20998385, "monto": 1077046211620.92}];
-const SECTOR_YEAR = [{"sector": "Comercio", "tx2025": 22909409, "tx2026": 7667637}, {"sector": "IFPE y SOFIPO", "tx2025": 112117999, "tx2026": 48307645}, {"sector": "Instituci\u00f3n de Banca M\u00faltiple", "tx2025": 10187761, "tx2026": 31726015}, {"sector": "Juegos y Apuestas", "tx2025": 236548679, "tx2026": 131356981}, {"sector": "Pasarela / Procesador de Pagos", "tx2025": 21409098, "tx2026": 7935711}, {"sector": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx2025": 155929081, "tx2026": 78174905}, {"sector": "Sofom", "tx2025": 45827935, "tx2026": 23845709}, {"sector": "Software", "tx2025": 19966666, "tx2026": 9511722}];
-const SEC_MONTHLY = [{"anio": 2025, "mes": 1, "sector_comercial": "IFPE y SOFIPO", "tx": 9785498}, {"anio": 2025, "mes": 1, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1542}, {"anio": 2025, "mes": 1, "sector_comercial": "Juegos y Apuestas", "tx": 14908869}, {"anio": 2025, "mes": 1, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 10678247}, {"anio": 2025, "mes": 1, "sector_comercial": "Sofom", "tx": 3682430}, {"anio": 2025, "mes": 2, "sector_comercial": "IFPE y SOFIPO", "tx": 9347002}, {"anio": 2025, "mes": 2, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 35077}, {"anio": 2025, "mes": 2, "sector_comercial": "Juegos y Apuestas", "tx": 15140275}, {"anio": 2025, "mes": 2, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 10348098}, {"anio": 2025, "mes": 2, "sector_comercial": "Sofom", "tx": 3191124}, {"anio": 2025, "mes": 3, "sector_comercial": "IFPE y SOFIPO", "tx": 10489346}, {"anio": 2025, "mes": 3, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 97481}, {"anio": 2025, "mes": 3, "sector_comercial": "Juegos y Apuestas", "tx": 18073430}, {"anio": 2025, "mes": 3, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12264077}, {"anio": 2025, "mes": 3, "sector_comercial": "Sofom", "tx": 3069351}, {"anio": 2025, "mes": 4, "sector_comercial": "IFPE y SOFIPO", "tx": 9419806}, {"anio": 2025, "mes": 4, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 148625}, {"anio": 2025, "mes": 4, "sector_comercial": "Juegos y Apuestas", "tx": 17493808}, {"anio": 2025, "mes": 4, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 11803468}, {"anio": 2025, "mes": 4, "sector_comercial": "Sofom", "tx": 3123584}, {"anio": 2025, "mes": 5, "sector_comercial": "IFPE y SOFIPO", "tx": 9590952}, {"anio": 2025, "mes": 5, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 297087}, {"anio": 2025, "mes": 5, "sector_comercial": "Juegos y Apuestas", "tx": 18065168}, {"anio": 2025, "mes": 5, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12241090}, {"anio": 2025, "mes": 5, "sector_comercial": "Sofom", "tx": 3629197}, {"anio": 2025, "mes": 6, "sector_comercial": "IFPE y SOFIPO", "tx": 8845473}, {"anio": 2025, "mes": 6, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 447105}, {"anio": 2025, "mes": 6, "sector_comercial": "Juegos y Apuestas", "tx": 19051946}, {"anio": 2025, "mes": 6, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12941661}, {"anio": 2025, "mes": 6, "sector_comercial": "Sofom", "tx": 3666272}, {"anio": 2025, "mes": 7, "sector_comercial": "IFPE y SOFIPO", "tx": 8470605}, {"anio": 2025, "mes": 7, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 684815}, {"anio": 2025, "mes": 7, "sector_comercial": "Juegos y Apuestas", "tx": 18945336}, {"anio": 2025, "mes": 7, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 13480335}, {"anio": 2025, "mes": 7, "sector_comercial": "Sofom", "tx": 3991742}, {"anio": 2025, "mes": 8, "sector_comercial": "IFPE y SOFIPO", "tx": 8187700}, {"anio": 2025, "mes": 8, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 959055}, {"anio": 2025, "mes": 8, "sector_comercial": "Juegos y Apuestas", "tx": 18779221}, {"anio": 2025, "mes": 8, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12961770}, {"anio": 2025, "mes": 8, "sector_comercial": "Sofom", "tx": 3862693}, {"anio": 2025, "mes": 9, "sector_comercial": "IFPE y SOFIPO", "tx": 9263929}, {"anio": 2025, "mes": 9, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1350166}, {"anio": 2025, "mes": 9, "sector_comercial": "Juegos y Apuestas", "tx": 22809799}, {"anio": 2025, "mes": 9, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14884249}, {"anio": 2025, "mes": 9, "sector_comercial": "Sofom", "tx": 4343211}, {"anio": 2025, "mes": 10, "sector_comercial": "IFPE y SOFIPO", "tx": 9224654}, {"anio": 2025, "mes": 10, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1678845}, {"anio": 2025, "mes": 10, "sector_comercial": "Juegos y Apuestas", "tx": 22780310}, {"anio": 2025, "mes": 10, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14711706}, {"anio": 2025, "mes": 10, "sector_comercial": "Sofom", "tx": 4334541}, {"anio": 2025, "mes": 11, "sector_comercial": "IFPE y SOFIPO", "tx": 8727729}, {"anio": 2025, "mes": 11, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1816465}, {"anio": 2025, "mes": 11, "sector_comercial": "Juegos y Apuestas", "tx": 21920972}, {"anio": 2025, "mes": 11, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 13466619}, {"anio": 2025, "mes": 11, "sector_comercial": "Sofom", "tx": 4040577}, {"anio": 2025, "mes": 12, "sector_comercial": "IFPE y SOFIPO", "tx": 10765305}, {"anio": 2025, "mes": 12, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 2671498}, {"anio": 2025, "mes": 12, "sector_comercial": "Juegos y Apuestas", "tx": 28579545}, {"anio": 2025, "mes": 12, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16147761}, {"anio": 2025, "mes": 12, "sector_comercial": "Sofom", "tx": 4893213}, {"anio": 2026, "mes": 1, "sector_comercial": "IFPE y SOFIPO", "tx": 9292012}, {"anio": 2026, "mes": 1, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 2691114}, {"anio": 2026, "mes": 1, "sector_comercial": "Juegos y Apuestas", "tx": 25674142}, {"anio": 2026, "mes": 1, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14102638}, {"anio": 2026, "mes": 1, "sector_comercial": "Sofom", "tx": 4566802}, {"anio": 2026, "mes": 2, "sector_comercial": "IFPE y SOFIPO", "tx": 9253442}, {"anio": 2026, "mes": 2, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 3926732}, {"anio": 2026, "mes": 2, "sector_comercial": "Juegos y Apuestas", "tx": 25313817}, {"anio": 2026, "mes": 2, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14333636}, {"anio": 2026, "mes": 2, "sector_comercial": "Sofom", "tx": 4497866}, {"anio": 2026, "mes": 3, "sector_comercial": "IFPE y SOFIPO", "tx": 10771789}, {"anio": 2026, "mes": 3, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 6757680}, {"anio": 2026, "mes": 3, "sector_comercial": "Juegos y Apuestas", "tx": 29704336}, {"anio": 2026, "mes": 3, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 17213501}, {"anio": 2026, "mes": 3, "sector_comercial": "Sofom", "tx": 5301224}, {"anio": 2026, "mes": 4, "sector_comercial": "IFPE y SOFIPO", "tx": 9522223}, {"anio": 2026, "mes": 4, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 8225847}, {"anio": 2026, "mes": 4, "sector_comercial": "Juegos y Apuestas", "tx": 25980311}, {"anio": 2026, "mes": 4, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16209148}, {"anio": 2026, "mes": 4, "sector_comercial": "Sofom", "tx": 5151279}, {"anio": 2026, "mes": 5, "sector_comercial": "IFPE y SOFIPO", "tx": 9468179}, {"anio": 2026, "mes": 5, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 10124642}, {"anio": 2026, "mes": 5, "sector_comercial": "Juegos y Apuestas", "tx": 24684375}, {"anio": 2026, "mes": 5, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16315982}, {"anio": 2026, "mes": 5, "sector_comercial": "Sofom", "tx": 4328538}];
-const ESTADO_AGG = [{"Domicilio fiscal": "Ciudad de Mexico", "clientes": 897, "tx": 589956861, "monto": 7967426153477.97}, {"Domicilio fiscal": "Guerrero", "clientes": 9, "tx": 182316601, "monto": 55242816694.4}, {"Domicilio fiscal": "Durango", "clientes": 15, "tx": 146600339, "monto": 269302580887.94}, {"Domicilio fiscal": "Nuevo Leon", "clientes": 256, "tx": 46125313, "monto": 1029519564336.42}, {"Domicilio fiscal": "Estado de Mexico", "clientes": 163, "tx": 17797674, "monto": 60101311699.38}, {"Domicilio fiscal": "Michoacan", "clientes": 25, "tx": 14090514, "monto": 83420828221.92}, {"Domicilio fiscal": "Jalisco", "clientes": 212, "tx": 11322196, "monto": 267900920312.01}, {"Domicilio fiscal": "Baja California", "clientes": 43, "tx": 10238842, "monto": 20546264915.94}, {"Domicilio fiscal": "Sinaloa", "clientes": 52, "tx": 9100614, "monto": 92904324849.29001}, {"Domicilio fiscal": "Oaxaca", "clientes": 28, "tx": 3298621, "monto": 19180750727.17}];
-const TOP_CLI = [{"empresa_raiz": "DESARROLLOS_ED", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Guerrero", "tx_total": 150313432, "monto_total": 37687434962.8, "env_total": 29192622, "rec_total": 121120810, "meses_activo": 12}, {"empresa_raiz": "CALIENTE", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Durango", "tx_total": 102463303, "monto_total": 202148032232.31, "env_total": 28086437, "rec_total": 74376866, "meses_activo": 12}, {"empresa_raiz": "DIDI", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 46747787, "monto_total": 105716899507.37, "env_total": 78017, "rec_total": 46669770, "meses_activo": 12}, {"empresa_raiz": "REGIGOLD", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 44926308, "monto_total": 100551666174.16, "env_total": 37490, "rec_total": 44888818, "meses_activo": 12}, {"empresa_raiz": "MI_STORI", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 43859344, "monto_total": 111656230844.16, "env_total": 21365, "rec_total": 43837979, "meses_activo": 12}, {"empresa_raiz": "PLAY_DO_IT", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Durango", "tx_total": 41280170, "monto_total": 63531825627.81, "env_total": 10754592, "rec_total": 30525578, "meses_activo": 12}, {"empresa_raiz": "MASCAJA", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 40684135, "monto_total": 114620061752.06, "env_total": 19623418, "rec_total": 21060717, "meses_activo": 12}, {"empresa_raiz": "UNOCAPALI_OPE", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Guerrero", "tx_total": 32002626, "monto_total": 17533333216.77, "env_total": 5554889, "rec_total": 26447737, "meses_activo": 12}, {"empresa_raiz": "PAYJOY2", "sector_comercial": "Sofom", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 27029649, "monto_total": 17214007482.170002, "env_total": 1592242, "rec_total": 25437407, "meses_activo": 12}, {"empresa_raiz": "OPENBANK", "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 25000561, "monto_total": 141026660266.68, "env_total": 12010038, "rec_total": 12990523, "meses_activo": 12}, {"empresa_raiz": "ROUTEC", "sector_comercial": "Consultor\u00eda", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 18163159, "monto_total": 54399206873.81, "env_total": 8285571, "rec_total": 9877588, "meses_activo": 12}, {"empresa_raiz": "ELAWORLD", "sector_comercial": "Sofom", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17744226, "monto_total": 30283875770.68, "env_total": 6855720, "rec_total": 10888506, "meses_activo": 12}, {"empresa_raiz": "NELO_MOBILE", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17664253, "monto_total": 59614615658.380005, "env_total": 5120288, "rec_total": 12543965, "meses_activo": 12}, {"empresa_raiz": "DIDI_GLOBAL", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17659950, "monto_total": 71238895432.91, "env_total": 17429419, "rec_total": 230531, "meses_activo": 12}, {"empresa_raiz": "PEIMI", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17575170, "monto_total": 86016575835.44, "env_total": 101759, "rec_total": 17473411, "meses_activo": 12}, {"empresa_raiz": "LIVERPOOL", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 15900655, "monto_total": 86443006098.96, "env_total": 11464, "rec_total": 15889191, "meses_activo": 12}, {"empresa_raiz": "GIFT_CORNER", "sector_comercial": "Comercio", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Estado de Mexico", "tx_total": 13727531, "monto_total": 21152766941.43, "env_total": 4724784, "rec_total": 9002747, "meses_activo": 12}, {"empresa_raiz": "LIBROS_FORANEOS", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 13551378, "monto_total": 18426630866.41, "env_total": 2703749, "rec_total": 10847629, "meses_activo": 12}, {"empresa_raiz": "SWAPME", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 13522996, "monto_total": 223433551004.31, "env_total": 11492511, "rec_total": 2030485, "meses_activo": 12}, {"empresa_raiz": "RUSHBET", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Nuevo Leon", "tx_total": 13138524, "monto_total": 7224038076.99, "env_total": 2311909, "rec_total": 10826615, "meses_activo": 12}, {"empresa_raiz": "FINTOPIA_MEXDT", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 12502883, "monto_total": 30770595997.55, "env_total": 2817541, "rec_total": 9685342, "meses_activo": 12}, {"empresa_raiz": "JPSOFIEXPRESSP", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Michoacan", "tx_total": 12065070, "monto_total": 55215185138.82, "env_total": 6055949, "rec_total": 6009121, "meses_activo": 12}, {"empresa_raiz": "URBANI", "sector_comercial": "Software", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Nuevo Leon", "tx_total": 11937474, "monto_total": 1460924606.72, "env_total": 893696, "rec_total": 11043778, "meses_activo": 12}, {"empresa_raiz": "BAUBAP", "sector_comercial": "Bienes Ra\u00edces", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 10508642, "monto_total": 64402728286.12, "env_total": 5443637, "rec_total": 5065005, "meses_activo": 12}, {"empresa_raiz": "ALBO", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 10469950, "monto_total": 39645347075.979996, "env_total": 4536712, "rec_total": 5933238, "meses_activo": 12}];
-const INTEG = [{"Detalle_integracion": "Integrado", "clientes": 1061, "tx": 1030915514}, {"Detalle_integracion": "No integrado", "clientes": 792, "tx": 15083898}];
-const SRV = [{"soporte_7x24": "No", "clientes": 1577, "tx": 264804674, "monto": 4996916899837.97}, {"soporte_7x24": "Si tiene 24x7", "clientes": 402, "tx": 781194738, "monto": 5353253289509.35}];
-const TOP_SECTORS = ["Juegos y Apuestas", "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "IFPE y SOFIPO", "Sofom", "Instituci\u00f3n de Banca M\u00faltiple", "Comercio", "Software", "Pasarela / Procesador de Pagos"];
+const MONTHLY=[{"label": "Ene 2025.0", "anio": 2025, "mes": 1, "tx": 47382156, "monto": 471943774958.45, "clientes": 1076, "enviadas": 14692180, "recibidas": 32689976}, {"label": "Feb 2025.0", "anio": 2025, "mes": 2, "tx": 46699146, "monto": 451579880418.47, "clientes": 1107, "enviadas": 14646074, "recibidas": 32053072}, {"label": "Mar 2025.0", "anio": 2025, "mes": 3, "tx": 53313296, "monto": 519707354610.79, "clientes": 1128, "enviadas": 16120227, "recibidas": 37193069}, {"label": "Abr 2025.0", "anio": 2025, "mes": 4, "tx": 51797580, "monto": 490952622518.13, "clientes": 1167, "enviadas": 15690348, "recibidas": 36107232}, {"label": "May 2025.0", "anio": 2025, "mes": 5, "tx": 53669846, "monto": 515643728840.24, "clientes": 1201, "enviadas": 16125531, "recibidas": 37544315}, {"label": "Jun 2025.0", "anio": 2025, "mes": 6, "tx": 54578910, "monto": 515059395678.68, "clientes": 1223, "enviadas": 15143829, "recibidas": 39435081}, {"label": "Jul 2025.0", "anio": 2025, "mes": 7, "tx": 55645695, "monto": 593427140060.47, "clientes": 1270, "enviadas": 15644273, "recibidas": 40001422}, {"label": "Ago 2025.0", "anio": 2025, "mes": 8, "tx": 54627862, "monto": 613724353172.43, "clientes": 1294, "enviadas": 15357704, "recibidas": 39270158}, {"label": "Sep 2025.0", "anio": 2025, "mes": 9, "tx": 64233054, "monto": 614085447409.2, "clientes": 1328, "enviadas": 18889546, "recibidas": 45343508}, {"label": "Oct 2025.0", "anio": 2025, "mes": 10, "tx": 64644611, "monto": 647753754476.97, "clientes": 1374, "enviadas": 19118805, "recibidas": 45525806}, {"label": "Nov 2025.0", "anio": 2025, "mes": 11, "tx": 59863415, "monto": 590219502729.21, "clientes": 1402, "enviadas": 17126586, "recibidas": 42736829}, {"label": "Dic 2025.0", "anio": 2025, "mes": 12, "tx": 74530228, "monto": 749314601781.96, "clientes": 1451, "enviadas": 20869794, "recibidas": 53660434}, {"label": "Ene 2026.0", "anio": 2026, "mes": 1, "tx": 66117452, "monto": 737660015460.83, "clientes": 1483, "enviadas": 18626347, "recibidas": 47491105}, {"label": "Feb 2026.0", "anio": 2026, "mes": 2, "tx": 67272213, "monto": 729057942064.78, "clientes": 1512, "enviadas": 19683556, "recibidas": 47588657}, {"label": "Mar 2026.0", "anio": 2026, "mes": 3, "tx": 81340207, "monto": 771359392157.17, "clientes": 1596, "enviadas": 23965439, "recibidas": 57374768}, {"label": "Abr 2026.0", "anio": 2026, "mes": 4, "tx": 75432357, "monto": 685476837084.02, "clientes": 1605, "enviadas": 23246724, "recibidas": 52185633}, {"label": "May 2026.0", "anio": 2026, "mes": 5, "tx": 74851384, "monto": 653204445925.52, "clientes": 1613, "enviadas": 23674134, "recibidas": 51177250}];
+const SECTOR_AGG=[{"sector_comercial": "Juegos y Apuestas", "clientes": 26, "tx": 367905660, "monto": 360327985796.88}, {"sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 250, "tx": 234103986, "monto": 984126981456.61}, {"sector_comercial": "IFPE y SOFIPO", "clientes": 114, "tx": 160425644, "monto": 3373307153410.04}, {"sector_comercial": "Sofom", "clientes": 279, "tx": 69673644, "monto": 572988502818.05}, {"sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "clientes": 8, "tx": 41913776, "monto": 217576921176.21}, {"sector_comercial": "Comercio", "clientes": 300, "tx": 30577046, "monto": 204960532538.52}, {"sector_comercial": "Software", "clientes": 264, "tx": 29478388, "monto": 207564575122.2}, {"sector_comercial": "Pasarela / Procesador de Pagos", "clientes": 70, "tx": 29344809, "monto": 310531220173.58}, {"sector_comercial": "Consultor\u00eda", "clientes": 141, "tx": 22256891, "monto": 141592812206.65}, {"sector_comercial": "Servicios", "clientes": 535, "tx": 20998385, "monto": 1077046211620.92}];
+const SECTOR_YEAR=[{"sector": "Comercio", "tx2025": 22909409, "tx2026": 7667637}, {"sector": "IFPE y SOFIPO", "tx2025": 112117999, "tx2026": 48307645}, {"sector": "Instituci\u00f3n de Banca M\u00faltiple", "tx2025": 10187761, "tx2026": 31726015}, {"sector": "Juegos y Apuestas", "tx2025": 236548679, "tx2026": 131356981}, {"sector": "Pasarela / Procesador de Pagos", "tx2025": 21409098, "tx2026": 7935711}, {"sector": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx2025": 155929081, "tx2026": 78174905}, {"sector": "Sofom", "tx2025": 45827935, "tx2026": 23845709}, {"sector": "Software", "tx2025": 19966666, "tx2026": 9511722}];
+const SEC_MONTHLY=[{"anio": 2025, "mes": 1, "sector_comercial": "IFPE y SOFIPO", "tx": 9785498}, {"anio": 2025, "mes": 1, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1542}, {"anio": 2025, "mes": 1, "sector_comercial": "Juegos y Apuestas", "tx": 14908869}, {"anio": 2025, "mes": 1, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 10678247}, {"anio": 2025, "mes": 1, "sector_comercial": "Sofom", "tx": 3682430}, {"anio": 2025, "mes": 2, "sector_comercial": "IFPE y SOFIPO", "tx": 9347002}, {"anio": 2025, "mes": 2, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 35077}, {"anio": 2025, "mes": 2, "sector_comercial": "Juegos y Apuestas", "tx": 15140275}, {"anio": 2025, "mes": 2, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 10348098}, {"anio": 2025, "mes": 2, "sector_comercial": "Sofom", "tx": 3191124}, {"anio": 2025, "mes": 3, "sector_comercial": "IFPE y SOFIPO", "tx": 10489346}, {"anio": 2025, "mes": 3, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 97481}, {"anio": 2025, "mes": 3, "sector_comercial": "Juegos y Apuestas", "tx": 18073430}, {"anio": 2025, "mes": 3, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12264077}, {"anio": 2025, "mes": 3, "sector_comercial": "Sofom", "tx": 3069351}, {"anio": 2025, "mes": 4, "sector_comercial": "IFPE y SOFIPO", "tx": 9419806}, {"anio": 2025, "mes": 4, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 148625}, {"anio": 2025, "mes": 4, "sector_comercial": "Juegos y Apuestas", "tx": 17493808}, {"anio": 2025, "mes": 4, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 11803468}, {"anio": 2025, "mes": 4, "sector_comercial": "Sofom", "tx": 3123584}, {"anio": 2025, "mes": 5, "sector_comercial": "IFPE y SOFIPO", "tx": 9590952}, {"anio": 2025, "mes": 5, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 297087}, {"anio": 2025, "mes": 5, "sector_comercial": "Juegos y Apuestas", "tx": 18065168}, {"anio": 2025, "mes": 5, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12241090}, {"anio": 2025, "mes": 5, "sector_comercial": "Sofom", "tx": 3629197}, {"anio": 2025, "mes": 6, "sector_comercial": "IFPE y SOFIPO", "tx": 8845473}, {"anio": 2025, "mes": 6, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 447105}, {"anio": 2025, "mes": 6, "sector_comercial": "Juegos y Apuestas", "tx": 19051946}, {"anio": 2025, "mes": 6, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12941661}, {"anio": 2025, "mes": 6, "sector_comercial": "Sofom", "tx": 3666272}, {"anio": 2025, "mes": 7, "sector_comercial": "IFPE y SOFIPO", "tx": 8470605}, {"anio": 2025, "mes": 7, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 684815}, {"anio": 2025, "mes": 7, "sector_comercial": "Juegos y Apuestas", "tx": 18945336}, {"anio": 2025, "mes": 7, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 13480335}, {"anio": 2025, "mes": 7, "sector_comercial": "Sofom", "tx": 3991742}, {"anio": 2025, "mes": 8, "sector_comercial": "IFPE y SOFIPO", "tx": 8187700}, {"anio": 2025, "mes": 8, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 959055}, {"anio": 2025, "mes": 8, "sector_comercial": "Juegos y Apuestas", "tx": 18779221}, {"anio": 2025, "mes": 8, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 12961770}, {"anio": 2025, "mes": 8, "sector_comercial": "Sofom", "tx": 3862693}, {"anio": 2025, "mes": 9, "sector_comercial": "IFPE y SOFIPO", "tx": 9263929}, {"anio": 2025, "mes": 9, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1350166}, {"anio": 2025, "mes": 9, "sector_comercial": "Juegos y Apuestas", "tx": 22809799}, {"anio": 2025, "mes": 9, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14884249}, {"anio": 2025, "mes": 9, "sector_comercial": "Sofom", "tx": 4343211}, {"anio": 2025, "mes": 10, "sector_comercial": "IFPE y SOFIPO", "tx": 9224654}, {"anio": 2025, "mes": 10, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1678845}, {"anio": 2025, "mes": 10, "sector_comercial": "Juegos y Apuestas", "tx": 22780310}, {"anio": 2025, "mes": 10, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14711706}, {"anio": 2025, "mes": 10, "sector_comercial": "Sofom", "tx": 4334541}, {"anio": 2025, "mes": 11, "sector_comercial": "IFPE y SOFIPO", "tx": 8727729}, {"anio": 2025, "mes": 11, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 1816465}, {"anio": 2025, "mes": 11, "sector_comercial": "Juegos y Apuestas", "tx": 21920972}, {"anio": 2025, "mes": 11, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 13466619}, {"anio": 2025, "mes": 11, "sector_comercial": "Sofom", "tx": 4040577}, {"anio": 2025, "mes": 12, "sector_comercial": "IFPE y SOFIPO", "tx": 10765305}, {"anio": 2025, "mes": 12, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 2671498}, {"anio": 2025, "mes": 12, "sector_comercial": "Juegos y Apuestas", "tx": 28579545}, {"anio": 2025, "mes": 12, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16147761}, {"anio": 2025, "mes": 12, "sector_comercial": "Sofom", "tx": 4893213}, {"anio": 2026, "mes": 1, "sector_comercial": "IFPE y SOFIPO", "tx": 9292012}, {"anio": 2026, "mes": 1, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 2691114}, {"anio": 2026, "mes": 1, "sector_comercial": "Juegos y Apuestas", "tx": 25674142}, {"anio": 2026, "mes": 1, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14102638}, {"anio": 2026, "mes": 1, "sector_comercial": "Sofom", "tx": 4566802}, {"anio": 2026, "mes": 2, "sector_comercial": "IFPE y SOFIPO", "tx": 9253442}, {"anio": 2026, "mes": 2, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 3926732}, {"anio": 2026, "mes": 2, "sector_comercial": "Juegos y Apuestas", "tx": 25313817}, {"anio": 2026, "mes": 2, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 14333636}, {"anio": 2026, "mes": 2, "sector_comercial": "Sofom", "tx": 4497866}, {"anio": 2026, "mes": 3, "sector_comercial": "IFPE y SOFIPO", "tx": 10771789}, {"anio": 2026, "mes": 3, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 6757680}, {"anio": 2026, "mes": 3, "sector_comercial": "Juegos y Apuestas", "tx": 29704336}, {"anio": 2026, "mes": 3, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 17213501}, {"anio": 2026, "mes": 3, "sector_comercial": "Sofom", "tx": 5301224}, {"anio": 2026, "mes": 4, "sector_comercial": "IFPE y SOFIPO", "tx": 9522223}, {"anio": 2026, "mes": 4, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 8225847}, {"anio": 2026, "mes": 4, "sector_comercial": "Juegos y Apuestas", "tx": 25980311}, {"anio": 2026, "mes": 4, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16209148}, {"anio": 2026, "mes": 4, "sector_comercial": "Sofom", "tx": 5151279}, {"anio": 2026, "mes": 5, "sector_comercial": "IFPE y SOFIPO", "tx": 9468179}, {"anio": 2026, "mes": 5, "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tx": 10124642}, {"anio": 2026, "mes": 5, "sector_comercial": "Juegos y Apuestas", "tx": 24684375}, {"anio": 2026, "mes": 5, "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tx": 16315982}, {"anio": 2026, "mes": 5, "sector_comercial": "Sofom", "tx": 4328538}];
+const ESTADO_AGG=[{"Domicilio fiscal": "Ciudad de Mexico", "clientes": 897, "tx": 589956861, "monto": 7967426153477.97}, {"Domicilio fiscal": "Guerrero", "clientes": 9, "tx": 182316601, "monto": 55242816694.4}, {"Domicilio fiscal": "Durango", "clientes": 15, "tx": 146600339, "monto": 269302580887.94}, {"Domicilio fiscal": "Nuevo Leon", "clientes": 256, "tx": 46125313, "monto": 1029519564336.42}, {"Domicilio fiscal": "Estado de Mexico", "clientes": 163, "tx": 17797674, "monto": 60101311699.38}, {"Domicilio fiscal": "Michoacan", "clientes": 25, "tx": 14090514, "monto": 83420828221.92}, {"Domicilio fiscal": "Jalisco", "clientes": 212, "tx": 11322196, "monto": 267900920312.01}, {"Domicilio fiscal": "Baja California", "clientes": 43, "tx": 10238842, "monto": 20546264915.94}, {"Domicilio fiscal": "Sinaloa", "clientes": 52, "tx": 9100614, "monto": 92904324849.29001}, {"Domicilio fiscal": "Oaxaca", "clientes": 28, "tx": 3298621, "monto": 19180750727.17}];
+const TOP_CLI=[{"empresa_raiz": "DESARROLLOS_ED", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Guerrero", "tx_total": 150313432, "monto_total": 37687434962.8, "env_total": 29192622, "rec_total": 121120810, "meses_activo": 12}, {"empresa_raiz": "CALIENTE", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Durango", "tx_total": 102463303, "monto_total": 202148032232.31, "env_total": 28086437, "rec_total": 74376866, "meses_activo": 12}, {"empresa_raiz": "DIDI", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 46747787, "monto_total": 105716899507.37, "env_total": 78017, "rec_total": 46669770, "meses_activo": 12}, {"empresa_raiz": "REGIGOLD", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 44926308, "monto_total": 100551666174.16, "env_total": 37490, "rec_total": 44888818, "meses_activo": 12}, {"empresa_raiz": "MI_STORI", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 43859344, "monto_total": 111656230844.16, "env_total": 21365, "rec_total": 43837979, "meses_activo": 12}, {"empresa_raiz": "PLAY_DO_IT", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Durango", "tx_total": 41280170, "monto_total": 63531825627.81, "env_total": 10754592, "rec_total": 30525578, "meses_activo": 12}, {"empresa_raiz": "MASCAJA", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 40684135, "monto_total": 114620061752.06, "env_total": 19623418, "rec_total": 21060717, "meses_activo": 12}, {"empresa_raiz": "UNOCAPALI_OPE", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Guerrero", "tx_total": 32002626, "monto_total": 17533333216.77, "env_total": 5554889, "rec_total": 26447737, "meses_activo": 12}, {"empresa_raiz": "PAYJOY2", "sector_comercial": "Sofom", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 27029649, "monto_total": 17214007482.170002, "env_total": 1592242, "rec_total": 25437407, "meses_activo": 12}, {"empresa_raiz": "OPENBANK", "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 25000561, "monto_total": 141026660266.68, "env_total": 12010038, "rec_total": 12990523, "meses_activo": 12}, {"empresa_raiz": "ROUTEC", "sector_comercial": "Consultor\u00eda", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 18163159, "monto_total": 54399206873.81, "env_total": 8285571, "rec_total": 9877588, "meses_activo": 12}, {"empresa_raiz": "ELAWORLD", "sector_comercial": "Sofom", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17744226, "monto_total": 30283875770.68, "env_total": 6855720, "rec_total": 10888506, "meses_activo": 12}, {"empresa_raiz": "NELO_MOBILE", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17664253, "monto_total": 59614615658.380005, "env_total": 5120288, "rec_total": 12543965, "meses_activo": 12}, {"empresa_raiz": "DIDI_GLOBAL", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17659950, "monto_total": 71238895432.91, "env_total": 17429419, "rec_total": 230531, "meses_activo": 12}, {"empresa_raiz": "PEIMI", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 17575170, "monto_total": 86016575835.44, "env_total": 101759, "rec_total": 17473411, "meses_activo": 12}, {"empresa_raiz": "LIVERPOOL", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 15900655, "monto_total": 86443006098.96, "env_total": 11464, "rec_total": 15889191, "meses_activo": 12}, {"empresa_raiz": "GIFT_CORNER", "sector_comercial": "Comercio", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Estado de Mexico", "tx_total": 13727531, "monto_total": 21152766941.43, "env_total": 4724784, "rec_total": 9002747, "meses_activo": 12}, {"empresa_raiz": "LIBROS_FORANEOS", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 13551378, "monto_total": 18426630866.41, "env_total": 2703749, "rec_total": 10847629, "meses_activo": 12}, {"empresa_raiz": "SWAPME", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 13522996, "monto_total": 223433551004.31, "env_total": 11492511, "rec_total": 2030485, "meses_activo": 12}, {"empresa_raiz": "RUSHBET", "sector_comercial": "Juegos y Apuestas", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Nuevo Leon", "tx_total": 13138524, "monto_total": 7224038076.99, "env_total": 2311909, "rec_total": 10826615, "meses_activo": 12}, {"empresa_raiz": "FINTOPIA_MEXDT", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 12502883, "monto_total": 30770595997.55, "env_total": 2817541, "rec_total": 9685342, "meses_activo": 12}, {"empresa_raiz": "JPSOFIEXPRESSP", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Michoacan", "tx_total": 12065070, "monto_total": 55215185138.82, "env_total": 6055949, "rec_total": 6009121, "meses_activo": 12}, {"empresa_raiz": "URBANI", "sector_comercial": "Software", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Nuevo Leon", "tx_total": 11937474, "monto_total": 1460924606.72, "env_total": 893696, "rec_total": 11043778, "meses_activo": 12}, {"empresa_raiz": "BAUBAP", "sector_comercial": "Bienes Ra\u00edces", "tipo_participante": "Participante Directo", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 10508642, "monto_total": 64402728286.12, "env_total": 5443637, "rec_total": 5065005, "meses_activo": 12}, {"empresa_raiz": "ALBO", "sector_comercial": "IFPE y SOFIPO", "tipo_participante": "Participante Indirecto", "Domicilio fiscal": "Ciudad de Mexico", "tx_total": 10469950, "monto_total": 39645347075.979996, "env_total": 4536712, "rec_total": 5933238, "meses_activo": 12}];
+const INTEG=[{"Detalle_integracion": "Integrado", "clientes": 1061, "tx": 1030915514}, {"Detalle_integracion": "No integrado", "clientes": 792, "tx": 15083898}];
+const SRV=[{"soporte_7x24": "No", "clientes": 1577, "tx": 264804674, "monto": 4996916899837.97}, {"soporte_7x24": "Si tiene 24x7", "clientes": 402, "tx": 781194738, "monto": 5353253289509.35}];
+const TOP_SECTORS=["Juegos y Apuestas", "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "IFPE y SOFIPO", "Sofom", "Instituci\u00f3n de Banca M\u00faltiple", "Comercio", "Software", "Pasarela / Procesador de Pagos"];
+const CANAL_AGG=[{"proc_simple": "Venta Propia", "clientes": 903, "tx": 843712478, "monto": 8427777539440.21, "enviadas": 221514919, "recibidas": 622197559}, {"proc_simple": "Post Venta", "clientes": 181, "tx": 100096999, "monto": 318326609893.51, "enviadas": 47415194, "recibidas": 52681805}, {"proc_simple": "Org\u00e1nico", "clientes": 126, "tx": 53589338, "monto": 275363165481.58, "enviadas": 27684633, "recibidas": 25904705}, {"proc_simple": "Recomendaci\u00f3n", "clientes": 83, "tx": 31165511, "monto": 1324348300268.27, "enviadas": 14090834, "recibidas": 17074677}, {"proc_simple": "Lead", "clientes": 388, "tx": 29574017, "monto": 149161221328.28, "enviadas": 5108663, "recibidas": 24465354}, {"proc_simple": "Tel\u00e9fono", "clientes": 48, "tx": 4344281, "monto": 9485194983.92, "enviadas": 1957826, "recibidas": 2386455}, {"proc_simple": "Distribuidor", "clientes": 42, "tx": 3584658, "monto": 82757112487.99, "enviadas": 966679, "recibidas": 2617979}, {"proc_simple": "Referencia OB", "clientes": 36, "tx": 121484, "monto": 1515268877.87, "enviadas": 95024, "recibidas": 26460}, {"proc_simple": "Otros", "clientes": 46, "tx": 37490, "monto": 1417266739.86, "enviadas": 31304, "recibidas": 6186}];
+const CANAL_YEAR=[{"canal": "Venta Propia", "tx2025": 565489089, "tx2026": 278223389}, {"canal": "Post Venta", "tx2025": 58337484, "tx2026": 41759515}, {"canal": "Org\u00e1nico", "tx2025": 34662230, "tx2026": 18927108}, {"canal": "Lead", "tx2025": 19129956, "tx2026": 10444061}, {"canal": "Recomendaci\u00f3n", "tx2025": 13896545, "tx2026": 17268966}, {"canal": "Distribuidor", "tx2025": 3252982, "tx2026": 331676}, {"canal": "Tel\u00e9fono", "tx2025": 2659621, "tx2026": 1684660}, {"canal": "Otros", "tx2025": 24420, "tx2026": 13070}, {"canal": "Referencia OB", "tx2025": 2, "tx2026": 121482}];
+const CANAL_MO=[{"anio": 2025, "mes": 1, "proc_simple": "Distribuidor", "tx": 113375, "clientes": 19}, {"anio": 2025, "mes": 1, "proc_simple": "Lead", "tx": 1132696, "clientes": 155}, {"anio": 2025, "mes": 1, "proc_simple": "Org\u00e1nico", "tx": 2671715, "clientes": 90}, {"anio": 2025, "mes": 1, "proc_simple": "Otros", "tx": 947, "clientes": 13}, {"anio": 2025, "mes": 1, "proc_simple": "Post Venta", "tx": 3551101, "clientes": 58}, {"anio": 2025, "mes": 1, "proc_simple": "Recomendaci\u00f3n", "tx": 450389, "clientes": 31}, {"anio": 2025, "mes": 1, "proc_simple": "Tel\u00e9fono", "tx": 162771, "clientes": 25}, {"anio": 2025, "mes": 1, "proc_simple": "Venta Propia", "tx": 41510464, "clientes": 685}, {"anio": 2025, "mes": 2, "proc_simple": "Distribuidor", "tx": 140256, "clientes": 19}, {"anio": 2025, "mes": 2, "proc_simple": "Lead", "tx": 1185890, "clientes": 160}, {"anio": 2025, "mes": 2, "proc_simple": "Org\u00e1nico", "tx": 2621485, "clientes": 94}, {"anio": 2025, "mes": 2, "proc_simple": "Otros", "tx": 841, "clientes": 12}, {"anio": 2025, "mes": 2, "proc_simple": "Post Venta", "tx": 3698150, "clientes": 61}, {"anio": 2025, "mes": 2, "proc_simple": "Recomendaci\u00f3n", "tx": 506179, "clientes": 32}, {"anio": 2025, "mes": 2, "proc_simple": "Tel\u00e9fono", "tx": 161918, "clientes": 30}, {"anio": 2025, "mes": 2, "proc_simple": "Venta Propia", "tx": 40466358, "clientes": 699}, {"anio": 2025, "mes": 3, "proc_simple": "Distribuidor", "tx": 205287, "clientes": 20}, {"anio": 2025, "mes": 3, "proc_simple": "Lead", "tx": 1349748, "clientes": 174}, {"anio": 2025, "mes": 3, "proc_simple": "Org\u00e1nico", "tx": 2882843, "clientes": 95}, {"anio": 2025, "mes": 3, "proc_simple": "Otros", "tx": 889, "clientes": 16}, {"anio": 2025, "mes": 3, "proc_simple": "Post Venta", "tx": 4498425, "clientes": 62}, {"anio": 2025, "mes": 3, "proc_simple": "Recomendaci\u00f3n", "tx": 636280, "clientes": 35}, {"anio": 2025, "mes": 3, "proc_simple": "Tel\u00e9fono", "tx": 196718, "clientes": 29}, {"anio": 2025, "mes": 3, "proc_simple": "Venta Propia", "tx": 45860366, "clientes": 697}, {"anio": 2025, "mes": 4, "proc_simple": "Distribuidor", "tx": 232620, "clientes": 22}, {"anio": 2025, "mes": 4, "proc_simple": "Lead", "tx": 1308676, "clientes": 186}, {"anio": 2025, "mes": 4, "proc_simple": "Org\u00e1nico", "tx": 2504084, "clientes": 102}, {"anio": 2025, "mes": 4, "proc_simple": "Otros", "tx": 564, "clientes": 16}, {"anio": 2025, "mes": 4, "proc_simple": "Post Venta", "tx": 4037504, "clientes": 65}, {"anio": 2025, "mes": 4, "proc_simple": "Recomendaci\u00f3n", "tx": 734255, "clientes": 40}, {"anio": 2025, "mes": 4, "proc_simple": "Tel\u00e9fono", "tx": 201088, "clientes": 34}, {"anio": 2025, "mes": 4, "proc_simple": "Venta Propia", "tx": 44978233, "clientes": 702}, {"anio": 2025, "mes": 5, "proc_simple": "Distribuidor", "tx": 279046, "clientes": 20}, {"anio": 2025, "mes": 5, "proc_simple": "Lead", "tx": 1418010, "clientes": 197}, {"anio": 2025, "mes": 5, "proc_simple": "Org\u00e1nico", "tx": 2558036, "clientes": 103}, {"anio": 2025, "mes": 5, "proc_simple": "Otros", "tx": 990, "clientes": 16}, {"anio": 2025, "mes": 5, "proc_simple": "Post Venta", "tx": 3732973, "clientes": 71}, {"anio": 2025, "mes": 5, "proc_simple": "Recomendaci\u00f3n", "tx": 912912, "clientes": 42}, {"anio": 2025, "mes": 5, "proc_simple": "Tel\u00e9fono", "tx": 201058, "clientes": 37}, {"anio": 2025, "mes": 5, "proc_simple": "Venta Propia", "tx": 46835851, "clientes": 715}, {"anio": 2025, "mes": 6, "proc_simple": "Distribuidor", "tx": 319479, "clientes": 22}, {"anio": 2025, "mes": 6, "proc_simple": "Lead", "tx": 1583022, "clientes": 202}, {"anio": 2025, "mes": 6, "proc_simple": "Org\u00e1nico", "tx": 2698326, "clientes": 108}, {"anio": 2025, "mes": 6, "proc_simple": "Otros", "tx": 1416, "clientes": 16}, {"anio": 2025, "mes": 6, "proc_simple": "Post Venta", "tx": 4090555, "clientes": 81}, {"anio": 2025, "mes": 6, "proc_simple": "Recomendaci\u00f3n", "tx": 1074905, "clientes": 42}, {"anio": 2025, "mes": 6, "proc_simple": "Tel\u00e9fono", "tx": 200280, "clientes": 37}, {"anio": 2025, "mes": 6, "proc_simple": "Venta Propia", "tx": 45971307, "clientes": 715}, {"anio": 2025, "mes": 7, "proc_simple": "Distribuidor", "tx": 350900, "clientes": 23}, {"anio": 2025, "mes": 7, "proc_simple": "Lead", "tx": 1627150, "clientes": 222}, {"anio": 2025, "mes": 7, "proc_simple": "Org\u00e1nico", "tx": 2921077, "clientes": 109}, {"anio": 2025, "mes": 7, "proc_simple": "Otros", "tx": 2168, "clientes": 16}, {"anio": 2025, "mes": 7, "proc_simple": "Post Venta", "tx": 4613532, "clientes": 83}, {"anio": 2025, "mes": 7, "proc_simple": "Recomendaci\u00f3n", "tx": 1280654, "clientes": 44}, {"anio": 2025, "mes": 7, "proc_simple": "Tel\u00e9fono", "tx": 232136, "clientes": 45}, {"anio": 2025, "mes": 7, "proc_simple": "Venta Propia", "tx": 45300122, "clientes": 728}, {"anio": 2025, "mes": 8, "proc_simple": "Distribuidor", "tx": 384295, "clientes": 23}, {"anio": 2025, "mes": 8, "proc_simple": "Lead", "tx": 1590273, "clientes": 230}, {"anio": 2025, "mes": 8, "proc_simple": "Org\u00e1nico", "tx": 2755975, "clientes": 114}, {"anio": 2025, "mes": 8, "proc_simple": "Otros", "tx": 2748, "clientes": 19}, {"anio": 2025, "mes": 8, "proc_simple": "Post Venta", "tx": 4800829, "clientes": 82}, {"anio": 2025, "mes": 8, "proc_simple": "Recomendaci\u00f3n", "tx": 1352639, "clientes": 49}, {"anio": 2025, "mes": 8, "proc_simple": "Tel\u00e9fono", "tx": 232249, "clientes": 46}, {"anio": 2025, "mes": 8, "proc_simple": "Venta Propia", "tx": 44060357, "clientes": 731}, {"anio": 2025, "mes": 9, "proc_simple": "Distribuidor", "tx": 467508, "clientes": 25}, {"anio": 2025, "mes": 9, "proc_simple": "Lead", "tx": 1897720, "clientes": 250}, {"anio": 2025, "mes": 9, "proc_simple": "Org\u00e1nico", "tx": 3146714, "clientes": 117}, {"anio": 2025, "mes": 9, "proc_simple": "Otros", "tx": 2157, "clientes": 19}, {"anio": 2025, "mes": 9, "proc_simple": "Post Venta", "tx": 6008052, "clientes": 83}, {"anio": 2025, "mes": 9, "proc_simple": "Recomendaci\u00f3n", "tx": 1674634, "clientes": 50}, {"anio": 2025, "mes": 9, "proc_simple": "Tel\u00e9fono", "tx": 267530, "clientes": 44}, {"anio": 2025, "mes": 9, "proc_simple": "Venta Propia", "tx": 51401628, "clientes": 740}, {"anio": 2025, "mes": 10, "proc_simple": "Distribuidor", "tx": 491287, "clientes": 27}, {"anio": 2025, "mes": 10, "proc_simple": "Lead", "tx": 2098204, "clientes": 258}, {"anio": 2025, "mes": 10, "proc_simple": "Org\u00e1nico", "tx": 3121603, "clientes": 118}, {"anio": 2025, "mes": 10, "proc_simple": "Otros", "tx": 3446, "clientes": 20}, {"anio": 2025, "mes": 10, "proc_simple": "Post Venta", "tx": 6149243, "clientes": 92}, {"anio": 2025, "mes": 10, "proc_simple": "Recomendaci\u00f3n", "tx": 1691412, "clientes": 51}, {"anio": 2025, "mes": 10, "proc_simple": "Tel\u00e9fono", "tx": 272588, "clientes": 46}, {"anio": 2025, "mes": 10, "proc_simple": "Venta Propia", "tx": 51517630, "clientes": 762}, {"anio": 2025, "mes": 11, "proc_simple": "Distribuidor", "tx": 220991, "clientes": 28}, {"anio": 2025, "mes": 11, "proc_simple": "Lead", "tx": 1811226, "clientes": 264}, {"anio": 2025, "mes": 11, "proc_simple": "Org\u00e1nico", "tx": 2950403, "clientes": 114}, {"anio": 2025, "mes": 11, "proc_simple": "Otros", "tx": 3326, "clientes": 23}, {"anio": 2025, "mes": 11, "proc_simple": "Post Venta", "tx": 5882151, "clientes": 102}, {"anio": 2025, "mes": 11, "proc_simple": "Recomendaci\u00f3n", "tx": 1609394, "clientes": 59}, {"anio": 2025, "mes": 11, "proc_simple": "Referencia OB", "tx": 2, "clientes": 2}, {"anio": 2025, "mes": 11, "proc_simple": "Tel\u00e9fono", "tx": 230824, "clientes": 46}, {"anio": 2025, "mes": 11, "proc_simple": "Venta Propia", "tx": 47832464, "clientes": 764}, {"anio": 2025, "mes": 12, "proc_simple": "Distribuidor", "tx": 47938, "clientes": 27}, {"anio": 2025, "mes": 12, "proc_simple": "Lead", "tx": 2127341, "clientes": 280}, {"anio": 2025, "mes": 12, "proc_simple": "Org\u00e1nico", "tx": 3829969, "clientes": 116}, {"anio": 2025, "mes": 12, "proc_simple": "Otros", "tx": 4928, "clientes": 20}, {"anio": 2025, "mes": 12, "proc_simple": "Post Venta", "tx": 7274969, "clientes": 108}, {"anio": 2025, "mes": 12, "proc_simple": "Recomendaci\u00f3n", "tx": 1972892, "clientes": 66}, {"anio": 2025, "mes": 12, "proc_simple": "Tel\u00e9fono", "tx": 300461, "clientes": 47}, {"anio": 2025, "mes": 12, "proc_simple": "Venta Propia", "tx": 59754309, "clientes": 787}, {"anio": 2026, "mes": 1, "proc_simple": "Distribuidor", "tx": 47518, "clientes": 28}, {"anio": 2026, "mes": 1, "proc_simple": "Lead", "tx": 1910693, "clientes": 287}, {"anio": 2026, "mes": 1, "proc_simple": "Org\u00e1nico", "tx": 3379470, "clientes": 115}, {"anio": 2026, "mes": 1, "proc_simple": "Otros", "tx": 3795, "clientes": 17}, {"anio": 2026, "mes": 1, "proc_simple": "Post Venta", "tx": 7142198, "clientes": 120}, {"anio": 2026, "mes": 1, "proc_simple": "Recomendaci\u00f3n", "tx": 1884807, "clientes": 64}, {"anio": 2026, "mes": 1, "proc_simple": "Referencia OB", "tx": 5947, "clientes": 7}, {"anio": 2026, "mes": 1, "proc_simple": "Tel\u00e9fono", "tx": 286907, "clientes": 47}, {"anio": 2026, "mes": 1, "proc_simple": "Venta Propia", "tx": 52234798, "clientes": 798}, {"anio": 2026, "mes": 2, "proc_simple": "Distribuidor", "tx": 55787, "clientes": 29}, {"anio": 2026, "mes": 2, "proc_simple": "Lead", "tx": 1968579, "clientes": 298}, {"anio": 2026, "mes": 2, "proc_simple": "Org\u00e1nico", "tx": 3447288, "clientes": 114}, {"anio": 2026, "mes": 2, "proc_simple": "Otros", "tx": 3601, "clientes": 18}, {"anio": 2026, "mes": 2, "proc_simple": "Post Venta", "tx": 7242491, "clientes": 127}, {"anio": 2026, "mes": 2, "proc_simple": "Recomendaci\u00f3n", "tx": 2842424, "clientes": 66}, {"anio": 2026, "mes": 2, "proc_simple": "Referencia OB", "tx": 17134, "clientes": 10}, {"anio": 2026, "mes": 2, "proc_simple": "Tel\u00e9fono", "tx": 285421, "clientes": 47}, {"anio": 2026, "mes": 2, "proc_simple": "Venta Propia", "tx": 52093780, "clientes": 803}, {"anio": 2026, "mes": 3, "proc_simple": "Distribuidor", "tx": 69240, "clientes": 32}, {"anio": 2026, "mes": 3, "proc_simple": "Lead", "tx": 2400527, "clientes": 322}, {"anio": 2026, "mes": 3, "proc_simple": "Org\u00e1nico", "tx": 4161884, "clientes": 117}, {"anio": 2026, "mes": 3, "proc_simple": "Otros", "tx": 4065, "clientes": 26}, {"anio": 2026, "mes": 3, "proc_simple": "Post Venta", "tx": 9036270, "clientes": 141}, {"anio": 2026, "mes": 3, "proc_simple": "Recomendaci\u00f3n", "tx": 3800192, "clientes": 71}, {"anio": 2026, "mes": 3, "proc_simple": "Referencia OB", "tx": 20024, "clientes": 19}, {"anio": 2026, "mes": 3, "proc_simple": "Tel\u00e9fono", "tx": 414342, "clientes": 47}, {"anio": 2026, "mes": 3, "proc_simple": "Venta Propia", "tx": 62203309, "clientes": 821}, {"anio": 2026, "mes": 4, "proc_simple": "Distribuidor", "tx": 73065, "clientes": 33}, {"anio": 2026, "mes": 4, "proc_simple": "Lead", "tx": 2133787, "clientes": 326}, {"anio": 2026, "mes": 4, "proc_simple": "Org\u00e1nico", "tx": 3947875, "clientes": 113}, {"anio": 2026, "mes": 4, "proc_simple": "Otros", "tx": 1609, "clientes": 16}, {"anio": 2026, "mes": 4, "proc_simple": "Post Venta", "tx": 9103932, "clientes": 146}, {"anio": 2026, "mes": 4, "proc_simple": "Recomendaci\u00f3n", "tx": 4199039, "clientes": 69}, {"anio": 2026, "mes": 4, "proc_simple": "Referencia OB", "tx": 27776, "clientes": 26}, {"anio": 2026, "mes": 4, "proc_simple": "Tel\u00e9fono", "tx": 405277, "clientes": 46}, {"anio": 2026, "mes": 4, "proc_simple": "Venta Propia", "tx": 56264556, "clientes": 830}, {"anio": 2026, "mes": 5, "proc_simple": "Distribuidor", "tx": 86066, "clientes": 35}, {"anio": 2026, "mes": 5, "proc_simple": "Lead", "tx": 2030475, "clientes": 341}, {"anio": 2026, "mes": 5, "proc_simple": "Org\u00e1nico", "tx": 3990591, "clientes": 112}, {"anio": 2026, "mes": 5, "proc_simple": "Post Venta", "tx": 9234624, "clientes": 149}, {"anio": 2026, "mes": 5, "proc_simple": "Recomendaci\u00f3n", "tx": 4542504, "clientes": 69}, {"anio": 2026, "mes": 5, "proc_simple": "Referencia OB", "tx": 50601, "clientes": 33}, {"anio": 2026, "mes": 5, "proc_simple": "Tel\u00e9fono", "tx": 292713, "clientes": 45}, {"anio": 2026, "mes": 5, "proc_simple": "Venta Propia", "tx": 55426946, "clientes": 829}];
+const CANAL_SEC=[{"proc_simple": "Distribuidor", "sector_comercial": "Comercio", "clientes": 6, "tx": 71989}, {"proc_simple": "Distribuidor", "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "clientes": 1, "tx": 10671}, {"proc_simple": "Distribuidor", "sector_comercial": "Juegos y Apuestas", "clientes": 2, "tx": 1282}, {"proc_simple": "Distribuidor", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 5, "tx": 133995}, {"proc_simple": "Distribuidor", "sector_comercial": "Sofom", "clientes": 6, "tx": 153101}, {"proc_simple": "Lead", "sector_comercial": "Comercio", "clientes": 77, "tx": 1526825}, {"proc_simple": "Lead", "sector_comercial": "IFPE y SOFIPO", "clientes": 3, "tx": 6707}, {"proc_simple": "Lead", "sector_comercial": "Juegos y Apuestas", "clientes": 3, "tx": 6068454}, {"proc_simple": "Lead", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 38, "tx": 2701588}, {"proc_simple": "Lead", "sector_comercial": "Sofom", "clientes": 50, "tx": 2131440}, {"proc_simple": "Org\u00e1nico", "sector_comercial": "Comercio", "clientes": 14, "tx": 177914}, {"proc_simple": "Org\u00e1nico", "sector_comercial": "IFPE y SOFIPO", "clientes": 7, "tx": 40735405}, {"proc_simple": "Org\u00e1nico", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 21, "tx": 5284815}, {"proc_simple": "Org\u00e1nico", "sector_comercial": "Sofom", "clientes": 18, "tx": 2713422}, {"proc_simple": "Otros", "sector_comercial": "Comercio", "clientes": 8, "tx": 12728}, {"proc_simple": "Otros", "sector_comercial": "IFPE y SOFIPO", "clientes": 1, "tx": 1}, {"proc_simple": "Otros", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 1, "tx": 663}, {"proc_simple": "Otros", "sector_comercial": "Sofom", "clientes": 6, "tx": 113}, {"proc_simple": "Post Venta", "sector_comercial": "Comercio", "clientes": 29, "tx": 128760}, {"proc_simple": "Post Venta", "sector_comercial": "IFPE y SOFIPO", "clientes": 18, "tx": 16902378}, {"proc_simple": "Post Venta", "sector_comercial": "Juegos y Apuestas", "clientes": 4, "tx": 36824670}, {"proc_simple": "Post Venta", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 39, "tx": 36472554}, {"proc_simple": "Post Venta", "sector_comercial": "Sofom", "clientes": 29, "tx": 6359455}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "Comercio", "clientes": 10, "tx": 71079}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "IFPE y SOFIPO", "clientes": 3, "tx": 2554625}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "clientes": 1, "tx": 7373159}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "Juegos y Apuestas", "clientes": 1, "tx": 13754}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 9, "tx": 2023997}, {"proc_simple": "Recomendaci\u00f3n", "sector_comercial": "Sofom", "clientes": 15, "tx": 17971987}, {"proc_simple": "Referencia OB", "sector_comercial": "Comercio", "clientes": 5, "tx": 5207}, {"proc_simple": "Referencia OB", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 2, "tx": 224}, {"proc_simple": "Referencia OB", "sector_comercial": "Sofom", "clientes": 4, "tx": 138}, {"proc_simple": "Tel\u00e9fono", "sector_comercial": "Comercio", "clientes": 15, "tx": 56152}, {"proc_simple": "Tel\u00e9fono", "sector_comercial": "IFPE y SOFIPO", "clientes": 1, "tx": 70532}, {"proc_simple": "Tel\u00e9fono", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 6, "tx": 2465985}, {"proc_simple": "Tel\u00e9fono", "sector_comercial": "Sofom", "clientes": 2, "tx": 1467}, {"proc_simple": "Venta Propia", "sector_comercial": "Comercio", "clientes": 136, "tx": 28526392}, {"proc_simple": "Venta Propia", "sector_comercial": "IFPE y SOFIPO", "clientes": 81, "tx": 119984444}, {"proc_simple": "Venta Propia", "sector_comercial": "Instituci\u00f3n de Banca M\u00faltiple", "clientes": 6, "tx": 34529946}, {"proc_simple": "Venta Propia", "sector_comercial": "Juegos y Apuestas", "clientes": 16, "tx": 324997500}, {"proc_simple": "Venta Propia", "sector_comercial": "Pr\u00e9stamo, Cr\u00e9dito y Factoraje", "clientes": 129, "tx": 185020165}, {"proc_simple": "Venta Propia", "sector_comercial": "Sofom", "clientes": 149, "tx": 40342521}];
 
-// ── UTILS ─────────────────────────────────────────────────────────────────────
 const N=(v,d=0)=>new Intl.NumberFormat('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}).format(+v||0);
 const fmtM=v=>v>=1e9?'$'+N(v/1e9,1)+'B':v>=1e6?'$'+N(v/1e6,1)+'M':v>=1e3?'$'+N(v/1e3,1)+'K':'$'+N(v);
 const fmtT=v=>v>=1e9?N(v/1e9,1)+'B':v>=1e6?N(v/1e6,1)+'M':v>=1e3?N(v/1e3,1)+'K':N(v);
 
-function mkChart(id,cfg){
-  if(charts[id]) charts[id].destroy();
-  charts[id]=new Chart(document.getElementById(id),cfg);
-}
-
+function mkChart(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);}
 function showTab(id,btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('sec-'+id).classList.add('active');
-  btn.classList.add('active');
+  document.getElementById('sec-'+id).classList.add('active');btn.classList.add('active');
 }
-
 function buildLegend(el,labels,colors){
   document.getElementById(el).innerHTML=labels.map((l,i)=>
-    `<span class="li"><span class="ld" style="background:${colors[i%colors.length]}"></span>${l}</span>`
-  ).join('');
+    `<span class="li"><span class="ld" style="background:${colors[i%colors.length]}"></span>${l}</span>`).join('');
 }
 
 // ── RESUMEN ───────────────────────────────────────────────────────────────────
 mkChart('ch-evolucion',{type:'bar',
-  data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[{label:'Transacciones',data:MONTHLY.map(m=>m.tx),
-      backgroundColor:MONTHLY.map(m=>m.anio==2026?GOLD:CEL),borderRadius:5,borderSkipped:false}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[{label:'Tx',data:MONTHLY.map(m=>m.tx),backgroundColor:MONTHLY.map(m=>m.anio==2026?GOLD:CEL),borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
 });
-
 mkChart('ch-clientes-mes',{type:'line',
-  data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[{label:'Clientes',data:MONTHLY.map(m=>m.clientes),borderColor:NAVY,backgroundColor:'rgba(13,70,137,.08)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:NAVY}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}}}}}
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[{label:'Clientes',data:MONTHLY.map(m=>m.clientes),borderColor:NAVY,backgroundColor:'rgba(13,70,137,.08)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:NAVY}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}}}}}
 });
-
 mkChart('ch-env-rec',{type:'bar',
-  data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[
-      {label:'Enviadas',data:MONTHLY.map(m=>m.enviadas),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
-      {label:'Recibidas',data:MONTHLY.map(m=>m.recibidas),backgroundColor:CEL,borderRadius:[0,3,3,0]}
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[
+    {label:'Enviadas',data:MONTHLY.map(m=>m.enviadas),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
+    {label:'Recibidas',data:MONTHLY.map(m=>m.recibidas),backgroundColor:CEL,borderRadius:[0,3,3,0]}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+});
+mkChart('ch-monto',{type:'line',
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[{label:'Monto',data:MONTHLY.map(m=>m.monto),borderColor:GOLD,backgroundColor:'rgba(235,185,41,.08)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:GOLD}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtM(c.raw)}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtM(v)}}}}
 });
 
-mkChart('ch-monto',{type:'line',
+// ── CANAL ─────────────────────────────────────────────────────────────────────
+mkChart('ch-canal-tx',{type:'bar',
+  data:{labels:CANAL_AGG.map(c=>c.proc_simple),datasets:[{label:'Tx',data:CANAL_AGG.map(c=>c.tx),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:10}}}}}
+});
+mkChart('ch-canal-cli',{type:'doughnut',
+  data:{labels:CANAL_AGG.map(c=>c.proc_simple),datasets:[{data:CANAL_AGG.map(c=>c.clientes),backgroundColor:PAL,borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'52%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+N(c.raw)+' clientes'}}}}
+});
+mkChart('ch-canal-year',{type:'bar',
+  data:{labels:CANAL_YEAR.map(c=>c.canal),datasets:[
+    {label:'2025',data:CANAL_YEAR.map(c=>c.tx2025),backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+    {label:'2026',data:CANAL_YEAR.map(c=>c.tx2026),backgroundColor:GOLD,borderRadius:[0,4,4,0]}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:9},maxRotation:30}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+});
+
+const canalColors=[NAVY,GOLD,CEL,'#8b5cf6',LIGHT];
+const top5canales=['Venta Propia','Post Venta','Orgánico','Recomendación','Lead'];
+buildLegend('leg-canal-mo',top5canales,canalColors);
+mkChart('ch-canal-mo',{type:'line',
   data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[{label:'Monto MXN',data:MONTHLY.map(m=>m.monto),borderColor:GOLD,backgroundColor:'rgba(235,185,41,.08)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:GOLD}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtM(c.raw)}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtM(v)}}}}
+    datasets:top5canales.map((canal,i)=>{
+      const vals=MONTHLY.map(mo=>{
+        const r=CANAL_MO.find(c=>c.proc_simple===canal&&c.anio===mo.anio&&c.mes===mo.mes);
+        return r?r.tx:0;
+      });
+      return {label:canal,data:vals,borderColor:canalColors[i],backgroundColor:'transparent',tension:.3,pointRadius:2,pointBackgroundColor:canalColors[i]};
+    })},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+});
+
+(()=>{
+  const max=CANAL_AGG[0].tx;
+  document.getElementById('canal-ranking').innerHTML=CANAL_AGG.map((c,i)=>`
+    <div class="rank-row">
+      <div class="rn">${i+1}</div>
+      <div><div class="rl">${c.proc_simple}</div><div class="rs">${N(c.clientes)} clientes · ${fmtM(c.monto)}</div></div>
+      <div class="rbw"><div class="rb" style="width:${Math.round(c.tx/max*100)}%"></div></div>
+      <div class="rv">${fmtT(c.tx)}</div>
+    </div>`).join('');
+})();
+
+mkChart('ch-canal-envio',{type:'bar',
+  data:{labels:CANAL_AGG.map(c=>c.proc_simple),datasets:[
+    {label:'Enviadas',data:CANAL_AGG.map(c=>c.enviadas),backgroundColor:NAVY,borderRadius:[4,0,0,4]},
+    {label:'Recibidas',data:CANAL_AGG.map(c=>c.recibidas),backgroundColor:CEL,borderRadius:[0,4,4,0]}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)}}},
+    scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:10}}}}}
 });
 
 // ── SECTOR ───────────────────────────────────────────────────────────────────
 mkChart('ch-sector-tx',{type:'bar',
-  data:{labels:SECTOR_AGG.slice(0,8).map(s=>s.sector_comercial),
-    datasets:[{label:'Tx totales',data:SECTOR_AGG.slice(0,8).map(s=>s.tx),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
-  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
+  data:{labels:SECTOR_AGG.slice(0,8).map(s=>s.sector_comercial),datasets:[{label:'Tx',data:SECTOR_AGG.slice(0,8).map(s=>s.tx),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
     scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:9}}}}}
 });
-
 mkChart('ch-sector-year',{type:'bar',
-  data:{labels:SECTOR_YEAR.map(s=>s.sector),
-    datasets:[
-      {label:'2025',data:SECTOR_YEAR.map(s=>s.tx2025),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
-      {label:'2026',data:SECTOR_YEAR.map(s=>s.tx2026),backgroundColor:GOLD,borderRadius:[0,3,3,0]}
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:9},maxRotation:35}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+  data:{labels:SECTOR_YEAR.map(s=>s.sector),datasets:[
+    {label:'2025',data:SECTOR_YEAR.map(s=>s.tx2025),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
+    {label:'2026',data:SECTOR_YEAR.map(s=>s.tx2026),backgroundColor:GOLD,borderRadius:[0,3,3,0]}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:9},maxRotation:35}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
 });
-
-// Sector monthly trend
-const top5 = TOP_SECTORS.slice(0,5);
-const secColors = [NAVY,'#1a5aa3',CEL,GOLD,LIGHT];
-buildLegend('leg-sec-mo', top5, secColors);
+const top5sec=TOP_SECTORS.slice(0,5);
+const secColors=[NAVY,'#1a5aa3',CEL,GOLD,LIGHT];
+buildLegend('leg-sec-mo',top5sec,secColors);
 mkChart('ch-sec-mo',{type:'line',
   data:{labels:MONTHLY.map(m=>m.label),
-    datasets:top5.map((sec,i)=>{
-      const vals = MONTHLY.map(mo=>{
-        const r = SEC_MONTHLY.find(s=>s.sector_comercial===sec && s.anio===mo.anio && s.mes===mo.mes);
-        return r?r.tx:0;
-      });
+    datasets:top5sec.map((sec,i)=>{
+      const vals=MONTHLY.map(mo=>{const r=SEC_MONTHLY.find(s=>s.sector_comercial===sec&&s.anio===mo.anio&&s.mes===mo.mes);return r?r.tx:0;});
       return {label:sec,data:vals,borderColor:secColors[i],backgroundColor:'transparent',tension:.3,pointRadius:2,pointBackgroundColor:secColors[i]};
     })},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
 });
-
-// Sector ranking
 (()=>{
   const max=SECTOR_AGG[0].tx;
   document.getElementById('sector-ranking').innerHTML=SECTOR_AGG.slice(0,8).map((s,i)=>`
@@ -417,112 +460,79 @@ mkChart('ch-sec-mo',{type:'line',
 
 // ── ESTADO ───────────────────────────────────────────────────────────────────
 mkChart('ch-estado-tx',{type:'bar',
-  data:{labels:ESTADO_AGG.map(e=>e['Domicilio fiscal']),
-    datasets:[{label:'Tx',data:ESTADO_AGG.map(e=>e.tx),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
-  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
+  data:{labels:ESTADO_AGG.map(e=>e['Domicilio fiscal']),datasets:[{label:'Tx',data:ESTADO_AGG.map(e=>e.tx),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtT(c.raw)+' tx'}}},
     scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}},y:{grid:{display:false},ticks:{color:'#444',font:{size:9}}}}}
 });
-
 mkChart('ch-estado-cli',{type:'bar',
-  data:{labels:ESTADO_AGG.map(e=>e['Domicilio fiscal']),
-    datasets:[{label:'Clientes',data:ESTADO_AGG.map(e=>e.clientes),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
-  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
+  data:{labels:ESTADO_AGG.map(e=>e['Domicilio fiscal']),datasets:[{label:'Clientes',data:ESTADO_AGG.map(e=>e.clientes),backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+N(c.raw)+' clientes'}}},
     scales:{x:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}}},y:{grid:{display:false},ticks:{color:'#444',font:{size:9}}}}}
 });
-
 (()=>{
-  const maxTx=ESTADO_AGG[0].tx;
+  const max=ESTADO_AGG[0].tx;
   document.getElementById('estado-ranking').innerHTML=ESTADO_AGG.map((e,i)=>`
     <div class="rank-row">
       <div class="rn">${i+1}</div>
       <div><div class="rl">${e['Domicilio fiscal']}</div><div class="rs">${N(e.clientes)} clientes · ${fmtM(e.monto)}</div></div>
-      <div class="rbw"><div class="rb" style="width:${Math.round(e.tx/maxTx*100)}%"></div></div>
+      <div class="rbw"><div class="rb" style="width:${Math.round(e.tx/max*100)}%"></div></div>
       <div class="rv">${fmtT(e.tx)}</div>
     </div>`).join('');
 })();
 
-// ── TIPO PARTICIPANTE ────────────────────────────────────────────────────────
-// Compute from monthly (approximate since we have total data)
-const tipoDir = MONTHLY.map(m=>m.enviadas+m.recibidas>0 ? m.tx*0.939 : 0);
-const tipoInd = MONTHLY.map(m=>m.tx*0.061);
-
+// ── TIPO ──────────────────────────────────────────────────────────────────────
 mkChart('ch-tipo-cli',{type:'line',
-  data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[
-      {label:'Directo',data:MONTHLY.map(m=>Math.round(m.clientes*0.939)),borderColor:NAVY,backgroundColor:'transparent',tension:.3,pointRadius:2},
-      {label:'Indirecto',data:MONTHLY.map(m=>Math.round(m.clientes*0.061)),borderColor:CEL,backgroundColor:'transparent',tension:.3,pointRadius:2}
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' clientes'}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}}}}}
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[
+    {label:'Directo',data:MONTHLY.map(m=>Math.round(m.clientes*0.939)),borderColor:NAVY,backgroundColor:'transparent',tension:.3,pointRadius:2},
+    {label:'Indirecto',data:MONTHLY.map(m=>Math.round(m.clientes*0.061)),borderColor:CEL,backgroundColor:'transparent',tension:.3,pointRadius:2}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+N(c.raw)+' clientes'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}}}}}
 });
-
 mkChart('ch-tipo-tx',{type:'bar',
-  data:{labels:MONTHLY.map(m=>m.label),
-    datasets:[
-      {label:'Directo',data:tipoDir.map(Math.round),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
-      {label:'Indirecto',data:tipoInd.map(Math.round),backgroundColor:CEL,borderRadius:[0,3,3,0]}
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
-    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},
-      y:{stacked:true,grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
+  data:{labels:MONTHLY.map(m=>m.label),datasets:[
+    {label:'Directo',data:MONTHLY.map(m=>Math.round(m.tx*0.939)),backgroundColor:NAVY,borderRadius:[3,0,0,3]},
+    {label:'Indirecto',data:MONTHLY.map(m=>Math.round(m.tx*0.061)),backgroundColor:CEL,borderRadius:[0,3,3,0]}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#555',font:{size:9},maxRotation:45}},y:{stacked:true,grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)}}}}
 });
 
 // ── INTEGRACIÓN ──────────────────────────────────────────────────────────────
 mkChart('ch-integ',{type:'bar',
-  data:{labels:INTEG.map(i=>i.Detalle_integracion),
-    datasets:[
-      {label:'Clientes',data:INTEG.map(i=>i.clientes),backgroundColor:[NAVY,LIGHT],borderRadius:6,borderSkipped:false,yAxisID:'y'},
-      {label:'Transacciones',data:INTEG.map(i=>i.tx),backgroundColor:[CEL,GOLD],borderRadius:6,borderSkipped:false,yAxisID:'y2'}
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label===',Clientes'?' '+N(c.raw)+' clientes':' '+fmtT(c.raw)+' tx'}}},
-    scales:{
-      x:{grid:{display:false},ticks:{color:'#444',font:{size:11}}},
+  data:{labels:INTEG.map(i=>i.Detalle_integracion),datasets:[
+    {label:'Clientes',data:INTEG.map(i=>i.clientes),backgroundColor:[NAVY,LIGHT],borderRadius:6,borderSkipped:false,yAxisID:'y'},
+    {label:'Transacciones',data:INTEG.map(i=>i.tx),backgroundColor:[CEL,GOLD],borderRadius:6,borderSkipped:false,yAxisID:'y2'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label==='Clientes'?' '+N(c.raw)+' clientes':' '+fmtT(c.raw)+' tx'}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#444',font:{size:11}}},
       y:{position:'left',grid:{color:'#F0F4F8'},ticks:{color:'#888',font:{size:9}},title:{display:true,text:'Clientes',font:{size:9}}},
-      y2:{position:'right',grid:{display:false},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)},title:{display:true,text:'Tx',font:{size:9}}}
-    }}
+      y2:{position:'right',grid:{display:false},ticks:{color:'#888',font:{size:9},callback:v=>fmtT(v)},title:{display:true,text:'Tx',font:{size:9}}}}}
 });
-
 mkChart('ch-24x7',{type:'doughnut',
-  data:{labels:SRV.map(s=>s.soporte_7x24),
-    datasets:[{data:SRV.map(s=>s.tx),backgroundColor:[GOLD,NAVY],borderWidth:2,borderColor:'#fff'}]},
-  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+fmtT(c.raw)+' tx ('+fmtM(SRV[c.dataIndex].monto)+')'}}}}
+  data:{labels:SRV.map(s=>s.soporte_7x24),datasets:[{data:SRV.map(s=>s.tx),backgroundColor:[GOLD,NAVY],borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+fmtT(c.raw)+' tx'}}}}
 });
 
-// ── TOP CLIENTES TABLE ────────────────────────────────────────────────────────
-let cliPage=1; const CP=20; let cliFilt=[];
-
+// ── TOP CLIENTES ──────────────────────────────────────────────────────────────
+let cliPage=1;const CP=20;let cliFilt=[];
 function renderCli(){
   const q=(document.getElementById('sc-search').value||'').toLowerCase();
   const fs=document.getElementById('sc-sector').value;
   const ft=document.getElementById('sc-tipo').value;
   const fe=document.getElementById('sc-estado').value;
   cliFilt=TOP_CLI.filter(r=>{
-    if(q && !r.empresa_raiz.toLowerCase().includes(q)) return false;
-    if(fs && r.sector_comercial!==fs) return false;
-    if(ft && r.tipo_participante!==ft) return false;
-    if(fe && r['Domicilio fiscal']!==fe) return false;
+    if(q&&!r.empresa_raiz.toLowerCase().includes(q))return false;
+    if(fs&&r.sector_comercial!==fs)return false;
+    if(ft&&r.tipo_participante!==ft)return false;
+    if(fe&&r['Domicilio fiscal']!==fe)return false;
     return true;
   });
-  cliPage=1; renderCliPage();
+  cliPage=1;renderCliPage();
 }
-
 function renderCliPage(){
-  const total=cliFilt.length, pages=Math.ceil(total/CP)||1;
-  const slice=cliFilt.slice((cliPage-1)*CP, cliPage*CP);
+  const total=cliFilt.length,pages=Math.ceil(total/CP)||1;
+  const slice=cliFilt.slice((cliPage-1)*CP,cliPage*CP);
   const maxTx=Math.max(...cliFilt.map(r=>r.tx_total),1);
-
   document.getElementById('tbl-cli').innerHTML=`<table>
-    <thead><tr>
-      <th>#</th><th>Empresa</th><th>Sector</th><th>Tipo</th><th>Estado</th>
-      <th>Tx Total</th><th>Monto Total</th><th>Enviadas</th><th>Recibidas</th><th>Meses activo</th>
-    </tr></thead>
+    <thead><tr><th>#</th><th>Empresa</th><th>Sector</th><th>Tipo</th><th>Estado</th><th>Tx Total</th><th>Monto Total</th><th>Enviadas</th><th>Recibidas</th><th>Meses</th></tr></thead>
     <tbody>${slice.map((r,i)=>`<tr>
       <td style="color:#aaa;font-size:9px">${(cliPage-1)*CP+i+1}</td>
       <td><strong>${r.empresa_raiz}</strong></td>
@@ -534,14 +544,11 @@ function renderCliPage(){
       <td class="tnum">${fmtT(r.env_total)}</td>
       <td class="tnum">${fmtT(r.rec_total)}</td>
       <td class="tnum">${r.meses_activo}/17</td>
-    </tr>`).join('')}</tbody>
-  </table>`;
-
+    </tr>`).join('')}</tbody></table>`;
   document.getElementById('cpInfo').textContent=`Página ${cliPage} de ${pages} · ${N(total)} registros`;
   document.getElementById('bp').disabled=cliPage<=1;
   document.getElementById('bn').disabled=cliPage>=pages;
 }
-
 function cpChg(d){cliPage+=d;renderCliPage();}
 renderCli();
 </script>
